@@ -283,11 +283,25 @@
     });
   };
 
+  const setupCarousels = () => {
+    document.querySelectorAll('[data-carousel]').forEach((root) => {
+      const track = root.querySelector('[data-carousel-track]');
+      const prev = root.querySelector('[data-carousel-prev]');
+      const next = root.querySelector('[data-carousel-next]');
+      if (!track) return;
+
+      const step = () => Math.max(280, Math.round(track.clientWidth * 0.55));
+      prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    });
+  };
+
   const init = () => {
     setupDrawer();
     setupSearch();
     setupFooterAccordion();
     setupNewsletter();
+    setupCarousels();
   };
 
   if (document.readyState === 'loading') {
