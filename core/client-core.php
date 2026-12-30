@@ -6,6 +6,10 @@
  */
 defined('ABSPATH') || exit;
 
+require_once __DIR__ . '/includes/catalog.php';
+require_once __DIR__ . '/includes/wishlist.php';
+require_once __DIR__ . '/includes/demo-seed.php';
+
 add_action('before_woocommerce_init', function () {
     if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
@@ -32,3 +36,51 @@ function client_starter_setup() {
     update_option('show_on_front', 'page');
     update_option('client_starter_initialized', 1);
 }
+
+/**
+ * REST API endpoint for footer newsletter subscription.
+ */
+add_action('rest_api_init', function () {
+    register_rest_route('almerna/v1', '/newsletter', [
+        'methods'             => WP_REST_Server::CREATABLE,
+        'permission_callback' => '__return_true',
+        'args'                => [
+            'email' => [
+                'required'          => true,
+                'sanitize_callback' => 'sanitize_email',
+                'validate_callback' => function ($value) {
+                    return is_string($value) && is_email($value);
+                },
+            ],
+        ],
+        'callback'            => function (WP_REST_Request $request) {
+            $email = strtolower((string) $request->get_param('email'));
+            if (!is_email($email)) {
+                return new WP_REST_Response([
+                    'ok'      => false,
+                    'message' => 'Please enter a valid email address.',
+                ], 400);
+            }
+
+            $list = get_option('almerna_newsletter_subscribers', []);
+            if (!is_array($list)) {
+                $list = [];
+            }
+
+            if (isset($list[$email])) {
+                return new WP_REST_Response([
+                    'ok'      => true,
+                    'message' => 'You are already subscribed.',
+                ], 200);
+            }
+
+            $list[$email] = current_time('mysql', true);
+            update_option('almerna_newsletter_subscribers', $list, false);
+
+            return new WP_REST_Response([
+                'ok'      => true,
+                'message' => 'Thank you for subscribing!',
+            ], 201);
+        },
+    ]);
+});

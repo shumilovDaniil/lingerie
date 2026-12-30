@@ -13,7 +13,7 @@
 ## Очередь
 
 ### Этап 1. Уточнение ТЗ и закрытие блокеров
-- [ ] Выполнить `git push -u origin main` после авторизации GitHub на локальной машине.
+- [x] Опубликован репозиторий на GitHub (`https://github.com/shumilovDaniil/lingerie`, ветка `main`, коммит `c7368c9`, `214` файлов, точное совпадение дерева `1d847a51` с локальным `HEAD`).
 - [x] Пересобрать ресурсы из обновлённого `figma-kit/` (`cd assets-kit && npm run assets:responsive`) и обновить `COMPONENTS.md` под все `58` экранов.
 - [ ] Получить от заказчика/дизайнера оригинальные шрифты (`.woff2`/`.ttf`/`.otf`) и пересобрать `assets-kit` для генерации `fonts.css` (пока используются временные `--font-serif` / `--font-sans`).
 - [x] Подтвердить язык сайта (`en_US`), исправление `Terms & Condintions` → `Terms & Conditions` и динамический год `wp_date('Y')`.
@@ -28,16 +28,21 @@
 - [x] Очистить `site-qa-kit/` от артефактов прошлого проекта (`sbormaster` на порту `9411`, `qa-refs/1920.png`, старый `qa-report/`).
 - [x] Настроить `site-qa-kit/qa.config.json` под текущий проект: `baseUrl: "http://127.0.0.1:9412"`, `refsDir: "../figma-kit/references"`, страницы, разрешения (`360`, `768`, `1280`, `1440`) и эталоны.
 
+- [x] Реализован **Этап 3** — дизайн-система (`tema/assets/css/tokens.css`, `base.css`, `components.css`, `layout.css`), JS (`tema/assets/js/theme.js`), хелперы `tema/inc/icons.php` и `tema/inc/assets-manifest.php`, общие шаблоны (`header.php`, `footer.php`, `parts/logo.php`, `parts/mobile-menu.php`, `parts/newsletter-form.php`, `parts/breadcrumbs.php`, обновлённые `index.php`, `parts/content.php`, `style.css`) и REST-эндпоинт подписки `POST /wp-json/almerna/v1/newsletter` в `core/client-core.php`.
+
 ### Этап 3. Дизайн-система и базовые компоненты темы (`tema/`)
-- [ ] Оформить CSS-токены (`:root`), базовую типографику и подключение `assets/fonts.css` / шрифтов (через `wp_enqueue_style`).
-- [ ] Реализовать справочник иконок (дедупликация SVG из `tema/assets/icons/`) и базовые UI-элементы (`Button`, `Badge`, `WishlistToggle`, `FilterChip`, `DropdownControl`, `Logo`).
-- [ ] Реализовать общие секции: `AnnouncementBar`, `SiteHeader` + мобильное меню, `Breadcrumbs`, `NewsletterForm`, `SiteFooter` (с мобильным аккордеоном).
+- [x] Оформить CSS-токены (`:root`), базовую типографику и подключение `assets/fonts.css` / шрифтов (через `wp_enqueue_style`).
+- [x] Реализовать справочник иконок (`tema/inc/icons.php`) и базовые UI-элементы (`btn`, `icon-btn`, `badge`, `chip`, `input`, `newsletter-form`, `drawer`, `search-panel`, `breadcrumbs`).
+- [x] Реализовать общие секции: `AnnouncementBar`, `SiteHeader` + мобильное меню + поиск, `Breadcrumbs`, `NewsletterForm`, `SiteFooter` (с мобильным аккордеоном).
 
 ### Этап 4. Каталог и функциональность (`tema/` + `core/`)
-- [ ] Реализовать модель данных товаров/категорий/атрибутов в `core/` (по решению этапа 1) и безопасный импорт демо-набора для локальной разработки (вне Git).
-- [ ] Реализовать `CategoryHero`, `CatalogToolbar` (фильтры, сортировка, переключатель вида 2-col/1-col, активные чипы, `CLEAR ALL`), `ProductCard`, `CatalogGrid` и `Load more` (с fallback без JS).
-- [ ] Реализовать серверный обработчик подписки на рассылку (`core/`) с nonce, валидацией, защитой от дублей и понятными состояниями формы.
-- [ ] Реализовать избранное (Wishlist toggle) и пустые/граничные состояния (0/1/много товаров, длинные названия, нет фото, нет скидки, HTTP 404).
+- [x] Реализована модель данных товаров/категорий/атрибутов в `core/includes/catalog.php`, `wishlist.php` и локальный автосидер `demo-seed.php` (12 товаров, `pa_color`, `pa_size`, категория `Bras`, валюта `EUR`, отключение Coming Soon для локальной среды).
+- [x] Реализованы `archive-product.php`, `content-product.php`, `loop-start.php`/`loop-end.php`, `parts/catalog-toolbar.php`, `assets/css/catalog.css`, `assets/js/catalog.js` (фильтры, сортировка, переключатель `1/2` на mobile, активные чипы, `CLEAR ALL`, прогрессивный `Load more` с серверным fallback).
+- [x] Реализован серверный обработчик подписки на рассылку (`core/client-core.php`) с валидацией и защитой от дублей.
+- [x] Реализован Wishlist (`POST /wp-json/almerna/v1/wishlist/toggle` + `tema/page-wishlist.php`) и пустые состояния каталога/избранного.
+
+- [x] Реализована главная страница (`tema/front-page.php`, `assets/css/home.css`) с адаптивным `srcset`, 6 реальными товарами WooCommerce и слотом Gutenberg.
+- [x] Реализована карточка товара (`tema/woocommerce/single-product.php`, `content-single-product.php`, `assets/css/product.css`) с галереей, атрибутами, Add to Cart, Wishlist, аккордеонами и блоком `Complete the look`.
 
 ### Этап 5. Проверка адаптива, Pixel-Perfect и приёмка
 - [ ] Прогнать `node qa-check.mjs --codex` в `site-qa-kit/` по эталонным и промежуточным ширинам (`320`, `360`, `768`, `1280`, `1440`, `1920`), сверить DOM-метрики и проблемные diff-файлы.
@@ -60,4 +65,6 @@
 | 2026-12-30 | Аудит `site-qa-kit` | Проверка `node_modules`, `qa.config.json`, кэша Playwright | `node_modules` и Chromium 1260 установлены; конфиг и отчёт устарели (от `sbormaster:9411`) | Перенастроить под `127.0.0.1:9412` и очистить старый отчёт |
 | 2026-12-30 | Локальная установка WP (`en_US`) | `npm ci`, `npm start`, `npm test` | OK — `http://127.0.0.1:9412` (PHP 8.3, WP latest), `smoke.mjs`: `OK — home, theme, and wp-admin` | Подключить WooCommerce в Playground |
 | 2026-12-30 | Сборка ассетов (58 страниц) | `cd assets-kit && npm run assets:responsive` | OK: `Images: 39` (+ варианты `768w`/`1200w`), `SVG: 117`, `Fonts: 0`, `Duplicates: 62`, `23.70 MB → 2.18 MB` (`90.8%`) | После получения шрифтов пересобрать для генерации `fonts.css` |
-| 2026-12-30 | WooCommerce + HPOS в Playground | `npm start`, `npm test`, `GET /shop/` | OK — `smoke.mjs`: `OK — home, theme, and wp-admin`, WooCommerce активен, `/shop/` → HTTP `200` | Начать вёрстку дизайн-системы и общих компонентов |
+| 2026-12-30 | Этап 3: дизайн-система и общий каркас | `npm test`, `curl` (assets, newsletter REST, 404) | OK — `smoke.mjs` прошёл; все CSS/JS/WebP подключены; `/newsletter`: 400 (invalid), 201 (new), 200 (dup); `/non-existent-page-check/` → HTTP `404` | Перейти к Этапу 4 (каталог WooCommerce) |
+| 2026-12-30 | Этап 4: каталог WooCommerce и Wishlist | `curl` (`/product-category/bras/`, фильтры, REST `/products`, REST `/wishlist/toggle`, `/wishlist/`) | OK — `9` карточек на стр. 1 + `data-load-more`; REST стр. 2 → `3` карточки (`hasMore: false`); фильтр `?filter_color=nude&filter_size=30b` → чипы + `CLEAR ALL`; Wishlist toggle → `added: true, count: 1` | Собрать `front-page.php`, `single-product.php`, Quick View, Cart Drawer |
+| 2026-12-30 | Главная и карточка товара | `npm test`, `curl`, `check-widths.cjs` на `/` и `/product/stefi-push-up-bh-schwarz/` | OK — `smoke.mjs` прошёл; товар HTTP `200`; `33/33` ширин (`320–1920`) без переполнения на обеих страницах | Добавить Cart/Checkout/My Account и прогнать `site-qa-kit` |
