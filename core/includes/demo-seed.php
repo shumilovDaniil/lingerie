@@ -170,4 +170,7 @@ add_action('init', function () {
         }
         update_option('almerna_fixed_blank_img_v2', 1);
     }
+    // Ensure clean info pages and demo variable product (local Playground only)
+    almerna_ensure_info_pages();
+    almerna_upgrade_demo_variable_product();
 }, 30);

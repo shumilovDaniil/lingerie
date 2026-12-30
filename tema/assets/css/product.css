@@ -190,6 +190,37 @@
   text-decoration: none;
 }
 
+.product-detail__sku {
+  margin: 0;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-footer-muted);
+}
+
+.product-detail__actions .variations {
+  display: none;
+}
+
+.product-detail__actions .single_variation_wrap {
+  width: 100%;
+}
+
+.product-detail__actions .woocommerce-variation-add-to-cart {
+  width: 100%;
+}
+
+.product-detail__actions .woocommerce-variation {
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.product-detail__actions .woocommerce-variation-add-to-cart .quantity {
+  display: none;
+}
+
 /* Color & Size pickers */
 .product-picker {
   display: flex;

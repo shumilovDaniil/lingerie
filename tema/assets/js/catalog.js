@@ -174,7 +174,79 @@
       }
     }
 
+    const root = document.querySelector('[data-product-root]');
+    const isVariable = root?.dataset.productType === 'variable';
+    let variations = [];
+    if (isVariable && root.dataset.variations) {
+      try {
+        variations = JSON.parse(root.dataset.variations) || [];
+      } catch {
+        variations = [];
+      }
+    }
+
     const colorValue = document.querySelector('[data-selected-color]');
+    const skuEl = document.querySelector('[data-product-sku]');
+    const priceEl = document.querySelector('[data-product-price]');
+    const cartForm = root?.querySelector('form.cart');
+    const addBtn = cartForm?.querySelector('.single_add_to_cart_button');
+
+    const getSelectedSlug = (selector, attr) => {
+      const active = document.querySelector(`${selector}.is-active`);
+      return active ? (active.getAttribute(attr) || '') : '';
+    };
+
+    const syncVariation = () => {
+      if (!isVariable || !variations.length) return null;
+      const colorSlug = getSelectedSlug('[data-color-option]', 'data-color-slug');
+      const sizeSlug = getSelectedSlug('[data-size-option]', 'data-size-slug');
+
+      // Sync WooCommerce hidden <select> elements if present
+      if (cartForm) {
+        const cSel = cartForm.querySelector('select[name="attribute_pa_color"]');
+        const sSel = cartForm.querySelector('select[name="attribute_pa_size"]');
+        if (cSel && colorSlug) { cSel.value = colorSlug; cSel.dispatchEvent(new Event('change', { bubbles: true })); }
+        if (sSel && sizeSlug) { sSel.value = sizeSlug; sSel.dispatchEvent(new Event('change', { bubbles: true })); }
+      }
+
+      const match = variations.find((v) => {
+        const vc = (v.attributes?.attribute_pa_color || '');
+        const vs = (v.attributes?.attribute_pa_size || '');
+        return (!colorSlug || !vc || vc === colorSlug) && (!sizeSlug || !vs || vs === sizeSlug);
+      });
+
+      if (!match) {
+        if (addBtn) {
+          addBtn.disabled = true;
+          addBtn.textContent = 'Unavailable';
+        }
+        return null;
+      }
+
+      const varInput = cartForm?.querySelector('input[name="variation_id"]');
+      if (varInput) varInput.value = String(match.variation_id);
+      if (skuEl && match.sku) skuEl.textContent = match.sku;
+      if (priceEl && match.display_price) {
+        priceEl.textContent = '';
+        if (match.is_on_sale && match.regular_price) {
+          const del = document.createElement('del');
+          del.textContent = match.regular_price;
+          priceEl.appendChild(del);
+          const ins = document.createElement('ins');
+          ins.textContent = match.display_price;
+          priceEl.appendChild(ins);
+        } else {
+          priceEl.textContent = match.display_price;
+        }
+      }
+      if (addBtn) {
+        addBtn.disabled = !match.in_stock;
+        addBtn.classList.remove('disabled', 'wc-variation-selection-needed');
+        addBtn.textContent = match.in_stock ? `Add to bag · ${match.display_price}` : 'Out of stock';
+      }
+      return match;
+    };
+
     document.querySelectorAll('[data-color-option]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-color-option]').forEach((b) => {
@@ -184,6 +256,7 @@
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
         if (colorValue) colorValue.textContent = btn.dataset.colorOption || '';
+        syncVariation();
       });
     });
 
@@ -195,8 +268,46 @@
         });
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
+        syncVariation();
       });
     });
+
+    if (isVariable) syncVariation();
+
+    // Progressive enhancement: intercept Add to Cart -> REST + slide open Cart Drawer
+    if (cartForm && root) {
+      cartForm.addEventListener('submit', async (e) => {
+        if (!window.almernaCartDrawer) return;
+        e.preventDefault();
+
+        const productId = Number(root.dataset.productId || 0);
+        if (!productId) return;
+
+        let variationId = 0;
+        let variation = {};
+        if (isVariable) {
+          const match = syncVariation();
+          if (!match || !match.in_stock) return;
+          variationId = Number(match.variation_id);
+          variation = {
+            attribute_pa_color: getSelectedSlug('[data-color-option]', 'data-color-slug'),
+            attribute_pa_size: getSelectedSlug('[data-size-option]', 'data-size-slug'),
+          };
+        }
+
+        if (addBtn) addBtn.disabled = true;
+        try {
+          await window.almernaCartDrawer.addItem({
+            product_id: productId,
+            quantity: 1,
+            variation_id: variationId,
+            variation,
+          });
+        } finally {
+          if (addBtn) addBtn.disabled = false;
+        }
+      });
+    }
   };
 
   const init = () => {

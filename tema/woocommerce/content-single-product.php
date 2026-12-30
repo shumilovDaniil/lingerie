@@ -44,6 +44,22 @@ if ($product->get_image_id()) {
     }
 }
 
+$is_variable = $product->is_type('variable');
+$variations_data = [];
+if ($is_variable && $product instanceof WC_Product_Variable) {
+    foreach ($product->get_available_variations() as $v) {
+        $v_obj = wc_get_product($v['variation_id']);
+        $variations_data[] = [
+            'variation_id'  => (int) $v['variation_id'],
+            'attributes'    => $v['attributes'],
+            'sku'           => $v_obj ? (string) $v_obj->get_sku() : '',
+            'display_price' => html_entity_decode(wp_strip_all_tags(wc_price((float) $v['display_price'])), ENT_QUOTES, 'UTF-8'),
+            'regular_price' => html_entity_decode(wp_strip_all_tags(wc_price((float) $v['display_regular_price'])), ENT_QUOTES, 'UTF-8'),
+            'is_on_sale'    => ((float) $v['display_price']) < ((float) $v['display_regular_price']),
+            'in_stock'      => (bool) $v['is_in_stock'],
+        ];
+    }
+}
 $color_terms = taxonomy_exists('pa_color') ? get_the_terms($product_id, 'pa_color') : [];
 $size_terms  = taxonomy_exists('pa_size') ? get_the_terms($product_id, 'pa_size') : [];
 
@@ -69,7 +85,12 @@ if (is_wp_error($bras_url)) {
     $bras_url = almerna_get_shop_url();
 }
 ?>
-<article id="product-<?php the_ID(); ?>" <?php wc_product_class('', $product); ?>>
+<article id="product-<?php the_ID(); ?>"
+         <?php wc_product_class('', $product); ?>
+         data-product-root
+         data-product-id="<?php echo (int) $product_id; ?>"
+         data-product-type="<?php echo $is_variable ? 'variable' : 'simple'; ?>"
+         <?php if ($is_variable): ?>data-variations="<?php echo esc_attr(wp_json_encode($variations_data)); ?>"<?php endif; ?>>
     <div class="product-detail__grid">
         <!-- Left Sticky Thumbnail Rail -->
         <div class="product-detail__thumbs" role="group" aria-label="Product gallery thumbnails">
@@ -108,9 +129,12 @@ if (is_wp_error($bras_url)) {
             <h1 class="product-detail__title"><?php echo esc_html($product->get_name()); ?></h1>
 
             <?php if ($price_html = $product->get_price_html()): ?>
-                <div class="product-detail__price">
+                <div class="product-detail__price" data-product-price>
                     <?php echo wp_kses_post($price_html); ?>
                 </div>
+            <?php endif; ?>
+            <?php if ($product->get_sku()): ?>
+                <p class="product-detail__sku">SKU: <span data-product-sku><?php echo esc_html($product->get_sku()); ?></span></p>
             <?php endif; ?>
 
             <div class="product-picker">
@@ -135,6 +159,7 @@ if (is_wp_error($bras_url)) {
                         <button type="button"
                                 class="product-swatch<?php echo $i === 0 ? ' is-active' : ''; ?>"
                                 data-color-option="<?php echo esc_attr($t->name); ?>"
+                                data-color-slug="<?php echo esc_attr($t->slug); ?>"
                                 aria-label="Color <?php echo esc_attr($t->name); ?>"
                                 aria-pressed="<?php echo $i === 0 ? 'true' : 'false'; ?>">
                             <span class="product-swatch__dot" style="background-color: <?php echo esc_attr($hex); ?>;"></span>
@@ -146,20 +171,21 @@ if (is_wp_error($bras_url)) {
             <div class="product-picker">
                 <div class="product-picker__head">
                     <span class="product-picker__label">Band Size</span>
-                    <a class="product-picker__guide" href="<?php echo esc_url(home_url('/about/')); ?>">Size Guide</a>
+                    <a class="product-picker__guide" href="<?php echo esc_url(home_url('/fitting-room/')); ?>">Size Guide</a>
                 </div>
                 <div class="product-sizes" role="group" aria-label="Choose size">
                     <?php
-                    $size_list = (!is_wp_error($size_terms) && !empty($size_terms))
-                        ? wp_list_pluck($size_terms, 'name')
-                        : ['30B', '30C', '32B', '32C', '34B', '34C'];
-                    foreach ($size_list as $i => $label):
+                    $size_items = (!is_wp_error($size_terms) && !empty($size_terms))
+                        ? $size_terms
+                        : [(object) ['slug' => '30b', 'name' => '30B'], (object) ['slug' => '32b', 'name' => '32B'], (object) ['slug' => '34b', 'name' => '34B']];
+                    foreach ($size_items as $i => $st):
                         ?>
                         <button type="button"
                                 class="product-size-pill<?php echo $i === 0 ? ' is-active' : ''; ?>"
-                                data-size-option="<?php echo esc_attr($label); ?>"
+                                data-size-option="<?php echo esc_attr($st->name); ?>"
+                                data-size-slug="<?php echo esc_attr($st->slug); ?>"
                                 aria-pressed="<?php echo $i === 0 ? 'true' : 'false'; ?>">
-                            <?php echo esc_html($label); ?>
+                            <?php echo esc_html($st->name); ?>
                         </button>
                     <?php endforeach; ?>
                 </div>
@@ -276,7 +302,7 @@ if (is_wp_error($bras_url)) {
             <path d="M12 10v14M68 10v14M4 34c0 4 4 8 16 8s20-12 20-18c0 6 8 18 20 18s16-4 16-8M4 34c0-10 10-16 20-14s16 8 16 14M76 34c0-10-10-16-20-14s-16 8-16 14"></path>
         </svg>
         <p class="pdp-fit-box__text">Find your <strong>true bra size</strong>, and styles that are so you.</p>
-        <a class="btn btn--primary" href="<?php echo esc_url($bras_url); ?>">Fitting Room</a>
+        <a class="btn btn--primary" href="<?php echo esc_url(home_url('/fitting-room/')); ?>">Fitting Room</a>
     </div>
 
     <!-- There's More To See -->

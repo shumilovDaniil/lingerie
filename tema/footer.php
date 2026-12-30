@@ -57,6 +57,7 @@ $emblem = almerna_asset_img('img/image-23.webp', get_bloginfo('name'), ['loading
         </div>
     </div>
 </footer>
+<?php get_template_part('parts/cart-drawer'); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

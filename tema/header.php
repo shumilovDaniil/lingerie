@@ -78,7 +78,7 @@
                 <?php echo almerna_icon('user'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             </a>
             <?php $cart_count = almerna_get_cart_count(); ?>
-            <a class="icon-btn" href="<?php echo esc_url(almerna_get_cart_url()); ?>" aria-label="Shopping Cart">
+            <a class="icon-btn" href="<?php echo esc_url(almerna_get_cart_url()); ?>" data-cart-open aria-expanded="false" aria-label="Shopping Cart">
                 <?php echo almerna_icon('cart'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 <span class="icon-btn__count" data-cart-count data-count="<?php echo (int) $cart_count; ?>"><?php echo (int) $cart_count; ?></span>
             </a>
