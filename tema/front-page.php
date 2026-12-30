@@ -10,11 +10,10 @@ if (is_wp_error($bras_url)) {
     $bras_url = $shop_url;
 }
 
-$hero_img = almerna_asset_img('img/3x8a5115-4-2.webp', 'Almerna new season lingerie collection', [
+$hero_img = almerna_asset_img('img/rectangle-33.webp', 'Almerna new season lingerie collection', [
     'class'         => 'home-hero__media',
     'loading'       => 'eager',
     'fetchpriority' => 'high',
-    'sizes'         => '100vw',
 ]);
 
 $featured_products = [];
@@ -98,7 +97,7 @@ if (function_exists('wc_get_products')) {
         <div class="container">
             <div class="promo-split">
                 <a class="promo-card" href="<?php echo esc_url($bras_url); ?>">
-                    <?php echo almerna_asset_img('img/rectangle-40.webp', 'Must have intimates', ['loading' => 'lazy', 'sizes' => '(min-width: 768px) 50vw, 100vw']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <?php echo almerna_asset_img('img/rectangle-50.webp', 'Must have intimates', ['loading' => 'lazy', 'sizes' => '(min-width: 768px) 50vw, 100vw']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     <span class="promo-card__scrim" aria-hidden="true"></span>
                     <div class="promo-card__content">
                         <p class="promo-card__eyebrow">Must Have Intimates</p>
@@ -107,7 +106,7 @@ if (function_exists('wc_get_products')) {
                     </div>
                 </a>
                 <a class="promo-card" href="<?php echo esc_url($shop_url); ?>">
-                    <?php echo almerna_asset_img('img/rectangle-50.webp', 'Your perfect summer', ['loading' => 'lazy', 'sizes' => '(min-width: 768px) 50vw, 100vw']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <?php echo almerna_asset_img('img/3x8a5115-4-2.webp', 'Your perfect summer', ['loading' => 'lazy', 'sizes' => '(min-width: 768px) 50vw, 100vw']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                     <span class="promo-card__scrim" aria-hidden="true"></span>
                     <div class="promo-card__content">
                         <p class="promo-card__eyebrow">Your Perfect Summer</p>
@@ -158,7 +157,10 @@ if (function_exists('wc_get_products')) {
         while (have_posts()):
             the_post();
             $raw_content = trim((string) get_the_content());
-            if ($raw_content !== ''):
+            $plain_content = trim(wp_strip_all_tags($raw_content));
+            $is_starter_placeholder = strpos($plain_content, 'Open “Pages → Home” to add your first block.') !== false
+                || strpos($plain_content, 'Откройте «Страницы → Главная»') !== false;
+            if ($raw_content !== '' && !$is_starter_placeholder):
                 ?>
                 <section class="home-section">
                     <div class="container editor-content">

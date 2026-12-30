@@ -40,31 +40,163 @@
   };
 
   const setupSearch = () => {
-    const panel = document.querySelector('[data-search-panel]');
-    if (!panel) return;
-    const toggles = document.querySelectorAll('[data-search-toggle]');
+    const overlay = document.querySelector('[data-search-overlay]');
+    if (!overlay) return;
 
-    const toggle = (btn) => {
-      const willOpen = panel.hidden;
-      panel.hidden = !willOpen;
-      toggles.forEach((el) => el.setAttribute('aria-expanded', String(willOpen)));
-      if (willOpen) {
-        const input = panel.querySelector('input[type="search"], input[type="text"]');
+    const toggles = document.querySelectorAll('[data-search-toggle]');
+    const closers = overlay.querySelectorAll('[data-search-close]');
+    const input = overlay.querySelector('[data-search-input]');
+    const status = overlay.querySelector('[data-search-status]');
+    const results = overlay.querySelector('[data-search-results]');
+    const more = overlay.querySelector('[data-search-more]');
+    const chips = overlay.querySelectorAll('[data-search-chip]');
+    const endpoint = overlay.dataset.endpoint || '';
+
+    let lastFocused = null;
+    let debounceTimer = null;
+    let controller = null;
+
+    const open = (trigger) => {
+      lastFocused = trigger || document.activeElement;
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('is-locked');
+      toggles.forEach((el) => el.setAttribute('aria-expanded', 'true'));
+      window.setTimeout(() => {
         if (input) input.focus();
-      } else if (btn) {
-        btn.focus();
+      }, 60);
+    };
+
+    const close = () => {
+      if (!overlay.classList.contains('is-open')) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('is-locked');
+      toggles.forEach((el) => el.setAttribute('aria-expanded', 'false'));
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    };
+
+    const renderItems = (data) => {
+      results.textContent = '';
+      more.textContent = '';
+      more.hidden = true;
+
+      const items = Array.isArray(data.items) ? data.items : [];
+      if (!items.length) {
+        status.textContent = 'No products found. Try another keyword.';
+        return;
+      }
+
+      status.textContent = `Found ${data.total} ${data.total === 1 ? 'product' : 'products'}`;
+
+      items.forEach((item) => {
+        const card = document.createElement('a');
+        card.className = 'search-overlay__card';
+        card.href = item.url || '#';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'search-overlay__thumb';
+        if (item.image) {
+          const img = document.createElement('img');
+          img.src = item.image;
+          img.alt = item.title || '';
+          img.loading = 'lazy';
+          thumb.appendChild(img);
+        }
+        card.appendChild(thumb);
+
+        const title = document.createElement('span');
+        title.className = 'search-overlay__title';
+        title.textContent = item.title || '';
+        card.appendChild(title);
+
+        if (item.price) {
+          const price = document.createElement('span');
+          price.className = 'search-overlay__price';
+          if (item.is_on_sale && item.regular_price) {
+            const oldEl = document.createElement('del');
+            oldEl.textContent = item.regular_price;
+            price.appendChild(oldEl);
+            const curEl = document.createElement('ins');
+            curEl.textContent = item.price;
+            price.appendChild(curEl);
+          } else {
+            price.textContent = item.price;
+          }
+          card.appendChild(price);
+        }
+
+        results.appendChild(card);
+      });
+
+      if (data.total > items.length && data.all_url) {
+        const btn = document.createElement('a');
+        btn.className = 'btn btn--outline';
+        btn.href = data.all_url;
+        btn.textContent = `View all ${data.total} results`;
+        more.appendChild(btn);
+        more.hidden = false;
+      }
+    };
+
+    const performSearch = async (query) => {
+      const q = query.trim();
+      if (controller) controller.abort();
+
+      if (q.length < 2) {
+        status.textContent = '';
+        results.textContent = '';
+        more.textContent = '';
+        more.hidden = true;
+        return;
+      }
+
+      if (!endpoint) return;
+      controller = new AbortController();
+      status.textContent = 'Searching...';
+
+      try {
+        const url = `${endpoint}?q=${encodeURIComponent(q)}&limit=6`;
+        const res = await fetch(url, { signal: controller.signal });
+        const data = await res.json().catch(() => ({ items: [], total: 0 }));
+        if (!res.ok) {
+          status.textContent = 'Search error. Please try again.';
+          return;
+        }
+        renderItems(data);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        status.textContent = 'Network error. Please try again.';
       }
     };
 
     toggles.forEach((btn) => {
-      btn.addEventListener('click', () => toggle(btn));
+      btn.addEventListener('click', () => {
+        if (overlay.classList.contains('is-open')) close();
+        else open(btn);
+      });
+    });
+
+    closers.forEach((btn) => btn.addEventListener('click', close));
+
+    if (input) {
+      input.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(() => performSearch(input.value), 240);
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        if (!input) return;
+        input.value = chip.dataset.searchChip || '';
+        input.focus();
+        performSearch(input.value);
+      });
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) {
-        panel.hidden = true;
-        toggles.forEach((el) => el.setAttribute('aria-expanded', 'false'));
-      }
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
     });
   };
 

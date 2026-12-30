@@ -8,6 +8,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/includes/catalog.php';
 require_once __DIR__ . '/includes/wishlist.php';
+require_once __DIR__ . '/includes/search.php';
 require_once __DIR__ . '/includes/demo-seed.php';
 
 add_action('before_woocommerce_init', function () {
@@ -29,7 +30,7 @@ function client_starter_setup() {
         'post_name' => 'home',
         'post_type' => 'page',
         'post_status' => 'publish',
-        'post_content' => '<!-- wp:paragraph --><p>Open “Pages → Home” to add your first block.</p><!-- /wp:paragraph -->'
+        'post_content' => ''
     ], true);
     if (is_wp_error($id)) wp_die(esc_html($id->get_error_message()));
     update_option('page_on_front', $id);

@@ -84,19 +84,51 @@
             </a>
         </div>
     </div>
+</header>
 
-    <div class="search-panel" data-search-panel hidden>
+<div class="search-overlay"
+     data-search-overlay
+     data-endpoint="<?php echo esc_url(rest_url('almerna/v1/search')); ?>"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Search products"
+     aria-hidden="true">
+    <div class="search-overlay__backdrop" data-search-close></div>
+    <div class="search-overlay__panel">
         <div class="container">
-            <form class="search-panel__form" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-                <label class="visually-hidden" for="site-search-input">Search products</label>
-                <input id="site-search-input" class="input" type="search" name="s" placeholder="Search lingerie, bras, nightwear..." value="<?php echo esc_attr(get_search_query()); ?>">
-                <?php if (class_exists('WooCommerce')): ?>
-                    <input type="hidden" name="post_type" value="product">
-                <?php endif; ?>
-                <button type="submit" class="btn btn--primary search-panel__submit">Search</button>
-            </form>
+            <div class="search-overlay__top">
+                <form class="search-overlay__form" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" data-search-form>
+                    <?php echo almerna_icon('search', 'search-overlay__icon'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <label class="visually-hidden" for="site-search-input">Search products</label>
+                    <input id="site-search-input"
+                           class="search-overlay__input"
+                           type="search"
+                           name="s"
+                           placeholder="Search bras, lace, push up, nightwear..."
+                           autocomplete="off"
+                           value="<?php echo esc_attr(get_search_query()); ?>"
+                           data-search-input>
+                    <?php if (class_exists('WooCommerce')): ?>
+                        <input type="hidden" name="post_type" value="product">
+                    <?php endif; ?>
+                </form>
+                <button type="button" class="icon-btn" data-search-close aria-label="Close search">
+                    <?php echo almerna_icon('close'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </button>
+            </div>
+
+            <div class="search-overlay__chips">
+                <span class="search-overlay__chips-label">Popular:</span>
+                <?php foreach (['Push Up', 'Lace', 'Soft', 'Bralette', 'T-Shirt'] as $chip): ?>
+                    <button type="button" class="search-overlay__chip" data-search-chip="<?php echo esc_attr($chip); ?>"><?php echo esc_html($chip); ?></button>
+                <?php endforeach; ?>
+            </div>
+
+            <p class="search-overlay__status" data-search-status role="status" aria-live="polite"></p>
+            <div class="search-overlay__results" data-search-results></div>
+            <div class="search-overlay__more" data-search-more hidden></div>
         </div>
     </div>
-</header>
+</div>
 
 <?php get_template_part('parts/mobile-menu'); ?>
