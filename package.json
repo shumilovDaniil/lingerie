@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@wp-playground/cli": "^3.1.73"
+  },
+  "scripts": {
+    "start": "wp-playground-cli server --port=9412 --mount=./tema:/wordpress/wp-content/themes/client-starter --mount=./core:/wordpress/wp-content/plugins/client-core --blueprint=blueprint.json --mount-before-install=./.local/database:/wordpress/wp-content/database --mount=./.local/uploads:/wordpress/wp-content/uploads",
+    "prestart": "node -e \"for(const dir of ['database','uploads'])require('fs').mkdirSync('.local/'+dir,{recursive:true})\"",
+    "test": "node smoke.mjs"
+  },
+  "name": "wordpress-starter",
+  "private": true
+}

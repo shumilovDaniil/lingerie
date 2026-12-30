@@ -1,0 +1,4 @@
+interface:
+  display_name: "Адаптивная вёрстка и WordPress"
+  short_description: "Модульная вёрстка по Figma, БЭМ и подготовка к WordPress"
+  default_prompt: "Используй $frontend-development для адаптивной вёрстки по макету и проверки промежуточных ширин."

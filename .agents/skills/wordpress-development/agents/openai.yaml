@@ -1,0 +1,4 @@
+interface:
+  display_name: "Разработка тем WordPress"
+  short_description: "Посадка вёрстки, админка, формы и проверка темы WordPress"
+  default_prompt: "Используй $wordpress-development для создания редактируемой темы WordPress и проверки её на тестовой установке."

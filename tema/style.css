@@ -1,0 +1,14 @@
+/*
+Theme Name: Client Starter
+Version: 1.0.0
+*/
+:root { --container: 72rem; --space: clamp(1rem, 4vw, 3rem); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; color: #202630; overflow-wrap: anywhere; }
+.shell { width: min(var(--container), 100% - 2 * var(--space)); margin-inline: auto; padding-block: var(--space); }
+.mast, .mast .menu { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.mast { justify-content: space-between; border-bottom: 1px solid #dee1e6; }
+.mast .menu { padding: 0; margin: 0; list-style: none; }
+img, video { max-width: 100%; height: auto; }
+a { color: #2252a0; text-underline-offset: .2em; }
+footer.shell { border-top: 1px solid #dee1e6; }

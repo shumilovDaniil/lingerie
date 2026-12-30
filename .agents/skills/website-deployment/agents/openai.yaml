@@ -1,0 +1,5 @@
+interface:
+  display_name: Запуск и перенос сайта
+  short_description: Хостинг, WordPress, DNS, HTTPS, проверка и откат
+  default_prompt: Используй $website-deployment, чтобы подготовить перенос сайта,
+    проверить стенд и спланировать откат.

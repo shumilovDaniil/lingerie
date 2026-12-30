@@ -1,0 +1,4 @@
+interface:
+  display_name: "Разработка под WooCommerce"
+  short_description: "Каталог, фильтры, вариации, корзина, чекаут и шаблоны WooCommerce"
+  default_prompt: "Используй $woocommerce-development для настройки каталога, карточек, корзины, оформления заказа и шаблонов WooCommerce в теме."

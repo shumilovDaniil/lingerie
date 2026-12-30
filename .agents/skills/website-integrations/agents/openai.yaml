@@ -1,0 +1,5 @@
+interface:
+  display_name: Интеграции сайта
+  short_description: Формы, CRM, почта, Telegram, платежи и проверка доставки
+  default_prompt: Используй $website-integrations, чтобы подключить сервисы сайта
+    и проверить доставку без дублирования.

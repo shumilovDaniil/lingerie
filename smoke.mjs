@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+const url = process.env.STARTER_URL || 'http://127.0.0.1:9412';
+const response = await fetch(url);
+assert.equal(response.status, 200);
+const html = await response.text();
+assert.match(html, /<html[^>]+lang="en-US"/);
+assert.match(html, /client-starter\/style\.css/);
+assert.match(html, /<main\b[^>]*>[\s\S]*<h1\b/);
+assert.doesNotMatch(html, /Fatal error|Parse error/);
+assert.equal((await fetch(url+'/wp-admin/')).status, 200);
+console.log('OK — home, theme, and wp-admin');

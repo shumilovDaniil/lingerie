@@ -1,0 +1,1813 @@
+{
+  "generatedAt": "2026-12-30T15:02:12.120Z",
+  "responsiveEnabled": true,
+  "summary": {
+    "images": 39,
+    "svg": 117,
+    "fonts": 0,
+    "duplicates": 62,
+    "originalBytes": 24851646,
+    "optimizedBytes": 2285498,
+    "savedPercent": 90.8
+  },
+  "images": [
+    {
+      "source": "../figma-kit/assets/img/3x8a5115-3.png",
+      "path": "img/3x8a5115-3.webp",
+      "role": "photo",
+      "width": 32,
+      "height": 390,
+      "originalBytes": 17882,
+      "optimizedBytes": 2200
+    },
+    {
+      "source": "../figma-kit/assets/img/3x8a5115-4-2.png",
+      "path": "img/3x8a5115-4-2.webp",
+      "role": "hero",
+      "width": 1631,
+      "height": 1025,
+      "originalBytes": 2155290,
+      "optimizedBytes": 129076,
+      "variants": [
+        {
+          "width": 768,
+          "path": "img/3x8a5115-4-2-768w.webp",
+          "bytes": 37132
+        },
+        {
+          "width": 1200,
+          "path": "img/3x8a5115-4-2-1200w.webp",
+          "bytes": 79284
+        }
+      ]
+    },
+    {
+      "source": "../figma-kit/assets/img/3x8a5115-4.png",
+      "path": "img/3x8a5115-4.webp",
+      "role": "photo",
+      "width": 576,
+      "height": 390,
+      "originalBytes": 319108,
+      "optimizedBytes": 21432
+    },
+    {
+      "source": "../figma-kit/assets/img/3x8a5115-5.png",
+      "path": "img/3x8a5115-5.webp",
+      "role": "photo",
+      "width": 32,
+      "height": 390,
+      "originalBytes": 18209,
+      "optimizedBytes": 1072
+    },
+    {
+      "source": "../figma-kit/assets/img/3x8a6643-2-2.png",
+      "path": "img/3x8a6643-2-2.webp",
+      "role": "hero",
+      "width": 1440,
+      "height": 1440,
+      "originalBytes": 2119238,
+      "optimizedBytes": 211128,
+      "variants": [
+        {
+          "width": 768,
+          "path": "img/3x8a6643-2-2-768w.webp",
+          "bytes": 76446
+        },
+        {
+          "width": 1200,
+          "path": "img/3x8a6643-2-2-1200w.webp",
+          "bytes": 158488
+        }
+      ]
+    },
+    {
+      "source": "../figma-kit/assets/img/3x8a6643-2.png",
+      "path": "img/3x8a6643-2.webp",
+      "role": "hero",
+      "width": 1440,
+      "height": 1440,
+      "originalBytes": 2032853,
+      "optimizedBytes": 137862,
+      "variants": [
+        {
+          "width": 768,
+          "path": "img/3x8a6643-2-768w.webp",
+          "bytes": 55266
+        },
+        {
+          "width": 1200,
+          "path": "img/3x8a6643-2-1200w.webp",
+          "bytes": 97910
+        }
+      ]
+    },
+    {
+      "source": "../figma-kit/assets/img/component-1.png",
+      "path": "img/component-1.webp",
+      "role": "photo",
+      "width": 368,
+      "height": 368,
+      "originalBytes": 56974,
+      "optimizedBytes": 7526
+    },
+    {
+      "source": "../figma-kit/assets/img/ellipse-70.png",
+      "path": "img/ellipse-70.webp",
+      "role": "icon",
+      "width": 48,
+      "height": 48,
+      "originalBytes": 3118,
+      "optimizedBytes": 812
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-10.png",
+      "path": "img/frame-313-10.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 925211,
+      "optimizedBytes": 34326
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-11.png",
+      "path": "img/frame-313-11.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 946555,
+      "optimizedBytes": 30544
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-2.png",
+      "path": "img/frame-313-2.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 839529,
+      "optimizedBytes": 34246
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-3.png",
+      "path": "img/frame-313-3.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 3122,
+      "optimizedBytes": 1496
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-4.png",
+      "path": "img/frame-313-4.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 903538,
+      "optimizedBytes": 30238
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-5.png",
+      "path": "img/frame-313-5.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 952111,
+      "optimizedBytes": 45618
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-6.png",
+      "path": "img/frame-313-6.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 823695,
+      "optimizedBytes": 22646
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-7.png",
+      "path": "img/frame-313-7.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 821458,
+      "optimizedBytes": 26854
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-8.png",
+      "path": "img/frame-313-8.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 823368,
+      "optimizedBytes": 21270
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313-9.png",
+      "path": "img/frame-313-9.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 873754,
+      "optimizedBytes": 33204
+    },
+    {
+      "source": "../figma-kit/assets/img/frame-313.png",
+      "path": "img/frame-313.webp",
+      "role": "photo",
+      "width": 784,
+      "height": 976,
+      "originalBytes": 881951,
+      "optimizedBytes": 28978
+    },
+    {
+      "source": "../figma-kit/assets/img/image-20.png",
+      "path": "img/image-20.webp",
+      "role": "photo",
+      "width": 248,
+      "height": 76,
+      "originalBytes": 3736,
+      "optimizedBytes": 1524
+    },
+    {
+      "source": "../figma-kit/assets/img/image-2021-07-03-10-28-03-1.png",
+      "path": "img/image-2021-07-03-10-28-03-1.webp",
+      "role": "photo",
+      "width": 720,
+      "height": 152,
+      "originalBytes": 33093,
+      "optimizedBytes": 5550
+    },
+    {
+      "source": "../figma-kit/assets/img/image-23.png",
+      "path": "img/image-23.webp",
+      "role": "photo",
+      "width": 118,
+      "height": 150,
+      "originalBytes": 7646,
+      "optimizedBytes": 2324
+    },
+    {
+      "source": "../figma-kit/assets/img/image-28.png",
+      "path": "img/image-28.webp",
+      "role": "hero",
+      "width": 1147,
+      "height": 603,
+      "originalBytes": 98246,
+      "optimizedBytes": 18102,
+      "variants": [
+        {
+          "width": 768,
+          "path": "img/image-28-768w.webp",
+          "bytes": 16200
+        }
+      ]
+    },
+    {
+      "source": "../figma-kit/assets/img/image-43.png",
+      "path": "img/image-43.webp",
+      "role": "icon",
+      "width": 38,
+      "height": 38,
+      "originalBytes": 873,
+      "optimizedBytes": 506
+    },
+    {
+      "source": "../figma-kit/assets/img/image-45.png",
+      "path": "img/image-45.webp",
+      "role": "photo",
+      "width": 310,
+      "height": 232,
+      "originalBytes": 24420,
+      "optimizedBytes": 4920
+    },
+    {
+      "source": "../figma-kit/assets/img/image-57.png",
+      "path": "img/image-57.webp",
+      "role": "photo",
+      "width": 183,
+      "height": 89,
+      "originalBytes": 4015,
+      "optimizedBytes": 738
+    },
+    {
+      "source": "../figma-kit/assets/img/img-2.png",
+      "path": "img/img-2.webp",
+      "role": "photo",
+      "width": 240,
+      "height": 240,
+      "originalBytes": 39097,
+      "optimizedBytes": 3978
+    },
+    {
+      "source": "../figma-kit/assets/img/img-3.png",
+      "path": "img/img-3.webp",
+      "role": "icon",
+      "width": 1,
+      "height": 1,
+      "originalBytes": 149,
+      "optimizedBytes": 72
+    },
+    {
+      "source": "../figma-kit/assets/img/img.png",
+      "path": "img/img.webp",
+      "role": "photo",
+      "width": 240,
+      "height": 240,
+      "originalBytes": 57038,
+      "optimizedBytes": 8912
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-27.png",
+      "path": "img/rectangle-27.webp",
+      "role": "photo",
+      "width": 368,
+      "height": 456,
+      "originalBytes": 51671,
+      "optimizedBytes": 6728
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-30.png",
+      "path": "img/rectangle-30.webp",
+      "role": "photo",
+      "width": 103,
+      "height": 246,
+      "originalBytes": 48551,
+      "optimizedBytes": 4344
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-31.png",
+      "path": "img/rectangle-31.webp",
+      "role": "photo",
+      "width": 245,
+      "height": 246,
+      "originalBytes": 100916,
+      "optimizedBytes": 7770
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-33.png",
+      "path": "img/rectangle-33.webp",
+      "role": "photo",
+      "width": 640,
+      "height": 1014,
+      "originalBytes": 625542,
+      "optimizedBytes": 29936
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-37-2.png",
+      "path": "img/rectangle-37-2.webp",
+      "role": "photo",
+      "width": 720,
+      "height": 720,
+      "originalBytes": 779352,
+      "optimizedBytes": 45484
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-37-3.png",
+      "path": "img/rectangle-37-3.webp",
+      "role": "photo",
+      "width": 720,
+      "height": 720,
+      "originalBytes": 729065,
+      "optimizedBytes": 27482
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-37.png",
+      "path": "img/rectangle-37.webp",
+      "role": "photo",
+      "width": 720,
+      "height": 720,
+      "originalBytes": 842833,
+      "optimizedBytes": 38602
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-39.png",
+      "path": "img/rectangle-39.webp",
+      "role": "hero",
+      "width": 1440,
+      "height": 791,
+      "originalBytes": 1010193,
+      "optimizedBytes": 27296,
+      "variants": [
+        {
+          "width": 768,
+          "path": "img/rectangle-39-768w.webp",
+          "bytes": 10454
+        },
+        {
+          "width": 1200,
+          "path": "img/rectangle-39-1200w.webp",
+          "bytes": 20172
+        }
+      ]
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-40.png",
+      "path": "img/rectangle-40.webp",
+      "role": "hero",
+      "width": 1344,
+      "height": 1776,
+      "originalBytes": 696644,
+      "optimizedBytes": 63182,
+      "variants": [
+        {
+          "width": 768,
+          "path": "img/rectangle-40-768w.webp",
+          "bytes": 30392
+        },
+        {
+          "width": 1200,
+          "path": "img/rectangle-40-1200w.webp",
+          "bytes": 52706
+        }
+      ]
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-50.png",
+      "path": "img/rectangle-50.webp",
+      "role": "hero",
+      "width": 1436,
+      "height": 1640,
+      "originalBytes": 3980078,
+      "optimizedBytes": 246594,
+      "variants": [
+        {
+          "width": 768,
+          "path": "img/rectangle-50-768w.webp",
+          "bytes": 56780
+        },
+        {
+          "width": 1200,
+          "path": "img/rectangle-50-1200w.webp",
+          "bytes": 149118
+        }
+      ]
+    }
+  ],
+  "svg": [
+    {
+      "source": "../figma-kit/assets/icons/arrow-right.svg",
+      "path": "icons/arrow-right.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 549,
+      "optimizedBytes": 274
+    },
+    {
+      "source": "../figma-kit/assets/icons/button.svg",
+      "path": "icons/button.svg",
+      "role": "icon",
+      "width": 56,
+      "height": 56,
+      "originalBytes": 935,
+      "optimizedBytes": 371
+    },
+    {
+      "source": "../figma-kit/assets/icons/check.svg",
+      "path": "icons/check.svg",
+      "role": "icon",
+      "width": 16,
+      "height": 16,
+      "originalBytes": 478,
+      "optimizedBytes": 295
+    },
+    {
+      "source": "../figma-kit/assets/icons/chevron-down.svg",
+      "path": "icons/chevron-down.svg",
+      "role": "icon",
+      "width": 12,
+      "height": 12,
+      "originalBytes": 484,
+      "optimizedBytes": 261
+    },
+    {
+      "source": "../figma-kit/assets/icons/chevron-up.svg",
+      "path": "icons/chevron-up.svg",
+      "role": "icon",
+      "width": 16,
+      "height": 16,
+      "originalBytes": 492,
+      "optimizedBytes": 255
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-214-2.svg",
+      "path": "icons/component-214-2.svg",
+      "role": "icon",
+      "width": 64,
+      "height": 40,
+      "originalBytes": 1062,
+      "optimizedBytes": 745
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-214-3.svg",
+      "path": "icons/component-214-3.svg",
+      "role": "icon",
+      "width": 40,
+      "height": 26,
+      "originalBytes": 915,
+      "optimizedBytes": 614
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-214-4.svg",
+      "path": "icons/component-214-4.svg",
+      "role": "icon",
+      "width": 64,
+      "height": 40,
+      "originalBytes": 538,
+      "optimizedBytes": 377
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-214.svg",
+      "path": "icons/component-214.svg",
+      "role": "icon",
+      "width": 64,
+      "height": 40,
+      "originalBytes": 1029,
+      "optimizedBytes": 713
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-10.svg",
+      "path": "icons/component-219-10.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 670,
+      "optimizedBytes": 382
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-2.svg",
+      "path": "icons/component-219-2.svg",
+      "role": "icon",
+      "width": 16,
+      "height": 16,
+      "originalBytes": 492,
+      "optimizedBytes": 276
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-3.svg",
+      "path": "icons/component-219-3.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 487,
+      "optimizedBytes": 265
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-4.svg",
+      "path": "icons/component-219-4.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 487,
+      "optimizedBytes": 264
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-5.svg",
+      "path": "icons/component-219-5.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 946,
+      "optimizedBytes": 444
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-6.svg",
+      "path": "icons/component-219-6.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 1735,
+      "optimizedBytes": 730
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-7.svg",
+      "path": "icons/component-219-7.svg",
+      "role": "icon",
+      "width": 12,
+      "height": 12,
+      "originalBytes": 2177,
+      "optimizedBytes": 695
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-8.svg",
+      "path": "icons/component-219-8.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 786,
+      "optimizedBytes": 509
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219-9.svg",
+      "path": "icons/component-219-9.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1557,
+      "optimizedBytes": 795
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-219.svg",
+      "path": "icons/component-219.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 721,
+      "optimizedBytes": 382
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-4.svg",
+      "path": "icons/component-4.svg",
+      "role": "icon",
+      "width": 36,
+      "height": 36,
+      "originalBytes": 245,
+      "optimizedBytes": 194
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-5.svg",
+      "path": "icons/component-5.svg",
+      "role": "icon",
+      "width": 36,
+      "height": 36,
+      "originalBytes": 310,
+      "optimizedBytes": 247
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-9-variant4-2.svg",
+      "path": "icons/component-9-variant4-2.svg",
+      "role": "icon",
+      "width": 16,
+      "height": 16,
+      "originalBytes": 486,
+      "optimizedBytes": 279
+    },
+    {
+      "source": "../figma-kit/assets/icons/component-9-variant4.svg",
+      "path": "icons/component-9-variant4.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 482,
+      "optimizedBytes": 279
+    },
+    {
+      "source": "../figma-kit/assets/icons/credit-card.svg",
+      "path": "icons/credit-card.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 906,
+      "optimizedBytes": 631
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-10.svg",
+      "path": "icons/frame-1952-10.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2061,
+      "optimizedBytes": 1449
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-11.svg",
+      "path": "icons/frame-1952-11.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2068,
+      "optimizedBytes": 1453
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-2.svg",
+      "path": "icons/frame-1952-2.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2113,
+      "optimizedBytes": 1441
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-3.svg",
+      "path": "icons/frame-1952-3.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2068,
+      "optimizedBytes": 1455
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-4.svg",
+      "path": "icons/frame-1952-4.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2068,
+      "optimizedBytes": 1455
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-5.svg",
+      "path": "icons/frame-1952-5.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2064,
+      "optimizedBytes": 1453
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-6.svg",
+      "path": "icons/frame-1952-6.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2064,
+      "optimizedBytes": 1453
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-7.svg",
+      "path": "icons/frame-1952-7.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2061,
+      "optimizedBytes": 1449
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-8.svg",
+      "path": "icons/frame-1952-8.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2061,
+      "optimizedBytes": 1449
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952-9.svg",
+      "path": "icons/frame-1952-9.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2061,
+      "optimizedBytes": 1449
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-1952.svg",
+      "path": "icons/frame-1952.svg",
+      "role": "icon",
+      "width": 72,
+      "height": 32,
+      "originalBytes": 2124,
+      "optimizedBytes": 1445
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2.svg",
+      "path": "icons/frame-2.svg",
+      "role": "icon",
+      "width": 48,
+      "height": 48,
+      "originalBytes": 721,
+      "optimizedBytes": 379
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-10.svg",
+      "path": "icons/frame-2053-10.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 883,
+      "optimizedBytes": 444
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-2.svg",
+      "path": "icons/frame-2053-2.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 882,
+      "optimizedBytes": 444
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-4.svg",
+      "path": "icons/frame-2053-4.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 894,
+      "optimizedBytes": 444
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-6.svg",
+      "path": "icons/frame-2053-6.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 883,
+      "optimizedBytes": 444
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-9.svg",
+      "path": "icons/frame-2053-9.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 871,
+      "optimizedBytes": 444
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053.svg",
+      "path": "icons/frame-2053.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 894,
+      "optimizedBytes": 444
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-10.svg",
+      "path": "icons/frame-2054-10.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 973,
+      "optimizedBytes": 415
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-2.svg",
+      "path": "icons/frame-2054-2.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 970,
+      "optimizedBytes": 404
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-4.svg",
+      "path": "icons/frame-2054-4.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 982,
+      "optimizedBytes": 410
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-6.svg",
+      "path": "icons/frame-2054-6.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 973,
+      "optimizedBytes": 410
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-9.svg",
+      "path": "icons/frame-2054-9.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 961,
+      "optimizedBytes": 412
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054.svg",
+      "path": "icons/frame-2054.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 982,
+      "optimizedBytes": 410
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-10.svg",
+      "path": "icons/frame-2055-10.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1757,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-2.svg",
+      "path": "icons/frame-2055-2.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1761,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-3.svg",
+      "path": "icons/frame-2055-3.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1761,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-4.svg",
+      "path": "icons/frame-2055-4.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1755,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-5.svg",
+      "path": "icons/frame-2055-5.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1755,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-6.svg",
+      "path": "icons/frame-2055-6.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1755,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-7.svg",
+      "path": "icons/frame-2055-7.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1755,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-8.svg",
+      "path": "icons/frame-2055-8.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1757,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055-9.svg",
+      "path": "icons/frame-2055-9.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1757,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2055.svg",
+      "path": "icons/frame-2055.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1753,
+      "optimizedBytes": 701
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2103-2.svg",
+      "path": "icons/frame-2103-2.svg",
+      "role": "icon",
+      "width": 80,
+      "height": 32,
+      "originalBytes": 1544,
+      "optimizedBytes": 1022
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2103-3.svg",
+      "path": "icons/frame-2103-3.svg",
+      "role": "icon",
+      "width": 80,
+      "height": 32,
+      "originalBytes": 1548,
+      "optimizedBytes": 1022
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2103.svg",
+      "path": "icons/frame-2103.svg",
+      "role": "icon",
+      "width": 80,
+      "height": 32,
+      "originalBytes": 1528,
+      "optimizedBytes": 1022
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2119-2.svg",
+      "path": "icons/frame-2119-2.svg",
+      "role": "icon",
+      "width": 14,
+      "height": 18,
+      "originalBytes": 426,
+      "optimizedBytes": 324
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2205-2.svg",
+      "path": "icons/frame-2205-2.svg",
+      "role": "icon",
+      "width": 95,
+      "height": 24,
+      "originalBytes": 458,
+      "optimizedBytes": 348
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-10.svg",
+      "path": "icons/frame-301-10.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1917,
+      "optimizedBytes": 964
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-2.svg",
+      "path": "icons/frame-301-2.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1266,
+      "optimizedBytes": 480
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301.svg",
+      "path": "icons/frame-301.svg",
+      "role": "icon",
+      "width": 44,
+      "height": 44,
+      "originalBytes": 1898,
+      "optimizedBytes": 943
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-2.svg",
+      "path": "icons/frame-35102-2.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 2596,
+      "optimizedBytes": 1133
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-3.svg",
+      "path": "icons/frame-35102-3.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 1224,
+      "optimizedBytes": 674
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-4.svg",
+      "path": "icons/frame-35102-4.svg",
+      "role": "icon",
+      "width": 40,
+      "height": 40,
+      "originalBytes": 2926,
+      "optimizedBytes": 1476
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-6.svg",
+      "path": "icons/frame-35102-6.svg",
+      "role": "icon",
+      "width": 40,
+      "height": 40,
+      "originalBytes": 1352,
+      "optimizedBytes": 862
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35149-2.svg",
+      "path": "icons/frame-35149-2.svg",
+      "role": "icon",
+      "width": 152,
+      "height": 16,
+      "originalBytes": 484,
+      "optimizedBytes": 284
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35149.svg",
+      "path": "icons/frame-35149.svg",
+      "role": "icon",
+      "width": 152,
+      "height": 16,
+      "originalBytes": 490,
+      "optimizedBytes": 286
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35157-2.svg",
+      "path": "icons/frame-35157-2.svg",
+      "role": "icon",
+      "width": 161,
+      "height": 62,
+      "originalBytes": 2451,
+      "optimizedBytes": 1647
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35158-2.svg",
+      "path": "icons/frame-35158-2.svg",
+      "role": "icon",
+      "width": 161,
+      "height": 62,
+      "originalBytes": 2101,
+      "optimizedBytes": 1332
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35158.svg",
+      "path": "icons/frame-35158.svg",
+      "role": "icon",
+      "width": 161,
+      "height": 62,
+      "originalBytes": 2101,
+      "optimizedBytes": 1332
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35159-2.svg",
+      "path": "icons/frame-35159-2.svg",
+      "role": "icon",
+      "width": 161,
+      "height": 62,
+      "originalBytes": 3038,
+      "optimizedBytes": 1647
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299-2.svg",
+      "path": "icons/group-299-2.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 771,
+      "optimizedBytes": 365
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299-3.svg",
+      "path": "icons/group-299-3.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 763,
+      "optimizedBytes": 363
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299-7.svg",
+      "path": "icons/group-299-7.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 760,
+      "optimizedBytes": 367
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299.svg",
+      "path": "icons/group-299.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 706,
+      "optimizedBytes": 305
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-2.svg",
+      "path": "icons/group-300-2.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1735,
+      "optimizedBytes": 684
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-3.svg",
+      "path": "icons/group-300-3.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1725,
+      "optimizedBytes": 681
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-4.svg",
+      "path": "icons/group-300-4.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1729,
+      "optimizedBytes": 684
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-5.svg",
+      "path": "icons/group-300-5.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1729,
+      "optimizedBytes": 684
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-6.svg",
+      "path": "icons/group-300-6.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1729,
+      "optimizedBytes": 684
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-7.svg",
+      "path": "icons/group-300-7.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1729,
+      "optimizedBytes": 684
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-8.svg",
+      "path": "icons/group-300-8.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1723,
+      "optimizedBytes": 681
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300-9.svg",
+      "path": "icons/group-300-9.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1731,
+      "optimizedBytes": 684
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-300.svg",
+      "path": "icons/group-300.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 1723,
+      "optimizedBytes": 681
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-54.svg",
+      "path": "icons/group-54.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 898,
+      "optimizedBytes": 606
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-10.svg",
+      "path": "icons/icon-10.svg",
+      "role": "icon",
+      "width": 11,
+      "height": 11,
+      "originalBytes": 228,
+      "optimizedBytes": 178
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-11.svg",
+      "path": "icons/icon-11.svg",
+      "role": "icon",
+      "width": 11,
+      "height": 2,
+      "originalBytes": 160,
+      "optimizedBytes": 130
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-17.svg",
+      "path": "icons/icon-17.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 863,
+      "optimizedBytes": 640
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-18.svg",
+      "path": "icons/icon-18.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 1308,
+      "optimizedBytes": 893
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-19.svg",
+      "path": "icons/icon-19.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 865,
+      "optimizedBytes": 640
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-2.svg",
+      "path": "icons/icon-2.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 1311,
+      "optimizedBytes": 892
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-20.svg",
+      "path": "icons/icon-20.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 1306,
+      "optimizedBytes": 891
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-21.svg",
+      "path": "icons/icon-21.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 865,
+      "optimizedBytes": 640
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-22.svg",
+      "path": "icons/icon-22.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 1297,
+      "optimizedBytes": 887
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-23.svg",
+      "path": "icons/icon-23.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 865,
+      "optimizedBytes": 640
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-24.svg",
+      "path": "icons/icon-24.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 1306,
+      "optimizedBytes": 891
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-3.svg",
+      "path": "icons/icon-3.svg",
+      "role": "icon",
+      "width": 18,
+      "height": 18,
+      "originalBytes": 1317,
+      "optimizedBytes": 879
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-4.svg",
+      "path": "icons/icon-4.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 863,
+      "optimizedBytes": 640
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-5.svg",
+      "path": "icons/icon-5.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 1308,
+      "optimizedBytes": 893
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-6.svg",
+      "path": "icons/icon-6.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 863,
+      "optimizedBytes": 640
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-7.svg",
+      "path": "icons/icon-7.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 1308,
+      "optimizedBytes": 893
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon.svg",
+      "path": "icons/icon.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 32,
+      "originalBytes": 921,
+      "optimizedBytes": 630
+    },
+    {
+      "source": "../figma-kit/assets/icons/rating-favorites-share-line-2.svg",
+      "path": "icons/rating-favorites-share-line-2.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 36,
+      "originalBytes": 1185,
+      "optimizedBytes": 801
+    },
+    {
+      "source": "../figma-kit/assets/icons/rating-favorites-share-line.svg",
+      "path": "icons/rating-favorites-share-line.svg",
+      "role": "icon",
+      "width": 32,
+      "height": 36,
+      "originalBytes": 1185,
+      "optimizedBytes": 801
+    },
+    {
+      "source": "../figma-kit/assets/icons/search-2.svg",
+      "path": "icons/search-2.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 744,
+      "optimizedBytes": 384
+    },
+    {
+      "source": "../figma-kit/assets/icons/search.svg",
+      "path": "icons/search.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 888,
+      "optimizedBytes": 442
+    },
+    {
+      "source": "../figma-kit/assets/icons/sr-cart-trolley.svg",
+      "path": "icons/sr-cart-trolley.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 1173,
+      "optimizedBytes": 472
+    },
+    {
+      "source": "../figma-kit/assets/icons/sr-hearth.svg",
+      "path": "icons/sr-hearth.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 1806,
+      "optimizedBytes": 919
+    },
+    {
+      "source": "../figma-kit/assets/icons/ticket.svg",
+      "path": "icons/ticket.svg",
+      "role": "icon",
+      "width": 24,
+      "height": 24,
+      "originalBytes": 836,
+      "optimizedBytes": 281
+    },
+    {
+      "source": "../figma-kit/assets/icons/user.svg",
+      "path": "icons/user.svg",
+      "role": "icon",
+      "width": 20,
+      "height": 20,
+      "originalBytes": 688,
+      "optimizedBytes": 328
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-10.svg",
+      "path": "icons/vector-10.svg",
+      "role": "icon",
+      "width": 6,
+      "height": 4,
+      "originalBytes": 320,
+      "optimizedBytes": 190
+    },
+    {
+      "source": "../figma-kit/assets/icons/x.svg",
+      "path": "icons/x.svg",
+      "role": "icon",
+      "width": 12,
+      "height": 12,
+      "originalBytes": 721,
+      "optimizedBytes": 370
+    }
+  ],
+  "fonts": [],
+  "duplicates": [
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-3.svg",
+      "duplicateOf": "icons/frame-2053-2.svg",
+      "savedBytes": 882
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-5.svg",
+      "duplicateOf": "icons/frame-2053-4.svg",
+      "savedBytes": 894
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-7.svg",
+      "duplicateOf": "icons/frame-2053-6.svg",
+      "savedBytes": 883
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2053-8.svg",
+      "duplicateOf": "icons/frame-2053-10.svg",
+      "savedBytes": 883
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-3.svg",
+      "duplicateOf": "icons/frame-2054-2.svg",
+      "savedBytes": 970
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-5.svg",
+      "duplicateOf": "icons/frame-2054-4.svg",
+      "savedBytes": 982
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-7.svg",
+      "duplicateOf": "icons/frame-2054-6.svg",
+      "savedBytes": 973
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2054-8.svg",
+      "duplicateOf": "icons/frame-2054-10.svg",
+      "savedBytes": 973
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2119-3.svg",
+      "duplicateOf": "icons/frame-2119-2.svg",
+      "savedBytes": 426
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2119-4.svg",
+      "duplicateOf": "icons/frame-2119-2.svg",
+      "savedBytes": 426
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2119-5.svg",
+      "duplicateOf": "icons/frame-2119-2.svg",
+      "savedBytes": 426
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2119.svg",
+      "duplicateOf": "icons/frame-2119-2.svg",
+      "savedBytes": 426
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2205-3.svg",
+      "duplicateOf": "icons/frame-2205-2.svg",
+      "savedBytes": 458
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2205-4.svg",
+      "duplicateOf": "icons/frame-2205-2.svg",
+      "savedBytes": 458
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-2205.svg",
+      "duplicateOf": "icons/frame-2205-2.svg",
+      "savedBytes": 458
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-3.svg",
+      "duplicateOf": "icons/frame-301-10.svg",
+      "savedBytes": 1917
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-4.svg",
+      "duplicateOf": "icons/frame-301-10.svg",
+      "savedBytes": 1917
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-5.svg",
+      "duplicateOf": "icons/frame-301-10.svg",
+      "savedBytes": 1917
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-6.svg",
+      "duplicateOf": "icons/frame-301-10.svg",
+      "savedBytes": 1917
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-7.svg",
+      "duplicateOf": "icons/frame-301-10.svg",
+      "savedBytes": 1917
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-8.svg",
+      "duplicateOf": "icons/frame-301-10.svg",
+      "savedBytes": 1917
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-301-9.svg",
+      "duplicateOf": "icons/frame-301-10.svg",
+      "savedBytes": 1917
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-5.svg",
+      "duplicateOf": "icons/frame-35102-4.svg",
+      "savedBytes": 2926
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-7.svg",
+      "duplicateOf": "icons/frame-35102-4.svg",
+      "savedBytes": 2926
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-8.svg",
+      "duplicateOf": "icons/frame-35102-4.svg",
+      "savedBytes": 2926
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102-9.svg",
+      "duplicateOf": "icons/frame-35102-6.svg",
+      "savedBytes": 1352
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35102.svg",
+      "duplicateOf": "icons/frame-35102-2.svg",
+      "savedBytes": 2596
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35149-3.svg",
+      "duplicateOf": "icons/frame-35149-2.svg",
+      "savedBytes": 484
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35157.svg",
+      "duplicateOf": "icons/frame-35157-2.svg",
+      "savedBytes": 2451
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame-35159.svg",
+      "duplicateOf": "icons/frame-35159-2.svg",
+      "savedBytes": 3038
+    },
+    {
+      "source": "../figma-kit/assets/icons/frame.svg",
+      "duplicateOf": "icons/frame-2.svg",
+      "savedBytes": 721
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299-4.svg",
+      "duplicateOf": "icons/group-299-3.svg",
+      "savedBytes": 763
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299-5.svg",
+      "duplicateOf": "icons/group-299-3.svg",
+      "savedBytes": 763
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299-6.svg",
+      "duplicateOf": "icons/group-299-3.svg",
+      "savedBytes": 763
+    },
+    {
+      "source": "../figma-kit/assets/icons/group-299-8.svg",
+      "duplicateOf": "icons/group-299-3.svg",
+      "savedBytes": 763
+    },
+    {
+      "source": "../figma-kit/assets/icons/home-2.svg",
+      "duplicateOf": "icons/component-219-5.svg",
+      "savedBytes": 946
+    },
+    {
+      "source": "../figma-kit/assets/icons/home.svg",
+      "duplicateOf": "icons/component-219-5.svg",
+      "savedBytes": 946
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-12.svg",
+      "duplicateOf": "icons/icon-10.svg",
+      "savedBytes": 228
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-13.svg",
+      "duplicateOf": "icons/icon-10.svg",
+      "savedBytes": 228
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-14.svg",
+      "duplicateOf": "icons/icon-11.svg",
+      "savedBytes": 160
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-15.svg",
+      "duplicateOf": "icons/icon-10.svg",
+      "savedBytes": 228
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-16.svg",
+      "duplicateOf": "icons/icon-10.svg",
+      "savedBytes": 228
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-8.svg",
+      "duplicateOf": "icons/icon-11.svg",
+      "savedBytes": 160
+    },
+    {
+      "source": "../figma-kit/assets/icons/icon-9.svg",
+      "duplicateOf": "icons/icon-10.svg",
+      "savedBytes": 228
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-11.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-12.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-13.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-14.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-15.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-16.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-2.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-3.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-4.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-5.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-6.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-7.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-8.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector-9.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/icons/vector.svg",
+      "duplicateOf": "icons/vector-10.svg",
+      "savedBytes": 320
+    },
+    {
+      "source": "../figma-kit/assets/img/img-4.png",
+      "duplicateOf": "img/img-3.webp",
+      "savedBytes": 149
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-28.png",
+      "duplicateOf": "img/img-3.webp",
+      "savedBytes": 149
+    },
+    {
+      "source": "../figma-kit/assets/img/rectangle-29.png",
+      "duplicateOf": "img/img-3.webp",
+      "savedBytes": 149
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "steps": [
+    {"step":"setSiteLanguage","language":"en_US"},
+    {"step":"installPlugin","pluginData":{"resource":"wordpress.org/plugins","slug":"woocommerce"},"options":{"activate":true}},
+    {"step":"activatePlugin","pluginPath":"client-core/client-core.php"},
+    {"step":"activateTheme","themeFolderName":"client-starter"},
+    {"step":"runPHP","code":"<?php require '/wordpress/wp-load.php'; client_starter_setup();"}
+  ]
+}

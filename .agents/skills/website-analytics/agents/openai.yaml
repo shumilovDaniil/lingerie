@@ -1,0 +1,5 @@
+interface:
+  display_name: Аналитика сайта
+  short_description: Метрика, GA4, GTM, цели, UTM и проверка событий
+  default_prompt: Используй $website-analytics, чтобы составить карту событий и проверить
+    конверсии.
