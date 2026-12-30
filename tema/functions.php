@@ -46,6 +46,15 @@ add_action('wp_enqueue_scripts', function () {
     if (function_exists('is_product') && is_product()) {
         $styles['almerna-product'] = 'assets/css/product.css';
     }
+    $is_shop_subpage = (function_exists('is_cart') && is_cart())
+        || (function_exists('is_checkout') && is_checkout())
+        || (function_exists('is_account_page') && is_account_page())
+        || is_page('about')
+        || is_search()
+        || is_404();
+    if ($is_shop_subpage) {
+        $styles['almerna-shop-pages'] = 'assets/css/shop-pages.css';
+    }
 
     foreach ($styles as $handle => $rel_path) {
         $abs = get_theme_file_path($rel_path);

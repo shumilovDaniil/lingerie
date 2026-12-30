@@ -117,6 +117,18 @@ function almerna_seed_demo_catalog(): array {
         ]);
     }
 
+    // Create About page if missing
+    if (!get_page_by_path('about')) {
+        wp_insert_post([
+            'post_title'     => 'About Us',
+            'post_name'      => 'about',
+            'post_type'      => 'page',
+            'post_status'    => 'publish',
+            'page_template'  => 'page-about.php',
+            'post_content'   => '',
+        ]);
+    }
+
     // Ensure clean permalinks work after seeding
     update_option('almerna_demo_seeded', 1);
     flush_rewrite_rules(false);
@@ -135,5 +147,15 @@ add_action('init', function () {
     } elseif (get_option('woocommerce_coming_soon') !== 'no') {
         update_option('woocommerce_coming_soon', 'no');
         update_option('woocommerce_store_pages_only', 'no');
+    }
+    if (!get_page_by_path('about')) {
+        wp_insert_post([
+            'post_title'    => 'About Us',
+            'post_name'     => 'about',
+            'post_type'     => 'page',
+            'post_status'   => 'publish',
+            'page_template' => 'page-about.php',
+            'post_content'  => '',
+        ]);
     }
 }, 30);

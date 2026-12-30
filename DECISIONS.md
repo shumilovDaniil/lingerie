@@ -17,3 +17,4 @@
 | 2026-12-30 | Технический выбор | `assets-kit` переведён на режим `npm run assets:responsive` для полной 58-страничной выгрузки | Появились крупные фото (`1147–1631px`); сгенерированы варианты `768w`/`1200w`, экономия `90.8%` |
 | 2026-12-30 | Технический выбор | `site-qa-kit/qa.config.json`: `refsDir: "../figma-kit/references"` без дублирования 80 МБ эталонов | Исключает копирование PNG-эталонов и держит `figma-kit/references/` read-only |
 | 2026-12-30 | Технический выбор | WooCommerce устанавливается через `blueprint.json`, объявлена HPOS-совместимость (`custom_order_tables`) | Чистый старт магазина в Playground + современная схема хранения заказов |
+| 2026-12-30 | Технический выбор | Режим `Cart` и `Checkout` — **WooCommerce Blocks** (`wp-block-woocommerce-cart/checkout`), `My Account` — классический шорткод | Подтверждено фактическим DOM WooCommerce `11.4.2`; стили объединены в `tema/assets/css/shop-pages.css` |

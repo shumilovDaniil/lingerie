@@ -44,6 +44,8 @@
 - [x] Реализована главная страница (`tema/front-page.php`, `assets/css/home.css`) с адаптивным `srcset`, 6 реальными товарами WooCommerce и слотом Gutenberg.
 - [x] Реализована карточка товара (`tema/woocommerce/single-product.php`, `content-single-product.php`, `assets/css/product.css`) с галереей, атрибутами, Add to Cart, Wishlist, аккордеонами и блоком `Complete the look`.
 
+- [x] Реализован **Этап 5**: `assets/css/shop-pages.css` (WooCommerce Blocks Cart/Checkout, Classic My Account), `tema/page-about.php`, `tema/search.php`, `tema/404.php`, автосоздание страницы `/about/` в `core/includes/demo-seed.php`.
+
 ### Этап 5. Проверка адаптива, Pixel-Perfect и приёмка
 - [ ] Прогнать `node qa-check.mjs --codex` в `site-qa-kit/` по эталонным и промежуточным ширинам (`320`, `360`, `768`, `1280`, `1440`, `1920`), сверить DOM-метрики и проблемные diff-файлы.
 - [ ] Проверить клавиатуру, видимый фокус, `aria-expanded`, закрытие меню/диалогов по `Escape`, `alt`, отсутствие консольных ошибок и `overflow-x`.
@@ -67,4 +69,4 @@
 | 2026-12-30 | Сборка ассетов (58 страниц) | `cd assets-kit && npm run assets:responsive` | OK: `Images: 39` (+ варианты `768w`/`1200w`), `SVG: 117`, `Fonts: 0`, `Duplicates: 62`, `23.70 MB → 2.18 MB` (`90.8%`) | После получения шрифтов пересобрать для генерации `fonts.css` |
 | 2026-12-30 | Этап 3: дизайн-система и общий каркас | `npm test`, `curl` (assets, newsletter REST, 404) | OK — `smoke.mjs` прошёл; все CSS/JS/WebP подключены; `/newsletter`: 400 (invalid), 201 (new), 200 (dup); `/non-existent-page-check/` → HTTP `404` | Перейти к Этапу 4 (каталог WooCommerce) |
 | 2026-12-30 | Этап 4: каталог WooCommerce и Wishlist | `curl` (`/product-category/bras/`, фильтры, REST `/products`, REST `/wishlist/toggle`, `/wishlist/`) | OK — `9` карточек на стр. 1 + `data-load-more`; REST стр. 2 → `3` карточки (`hasMore: false`); фильтр `?filter_color=nude&filter_size=30b` → чипы + `CLEAR ALL`; Wishlist toggle → `added: true, count: 1` | Собрать `front-page.php`, `single-product.php`, Quick View, Cart Drawer |
-| 2026-12-30 | Главная и карточка товара | `npm test`, `curl`, `check-widths.cjs` на `/` и `/product/stefi-push-up-bh-schwarz/` | OK — `smoke.mjs` прошёл; товар HTTP `200`; `33/33` ширин (`320–1920`) без переполнения на обеих страницах | Добавить Cart/Checkout/My Account и прогнать `site-qa-kit` |
+| 2026-12-30 | Этап 5: Cart, Checkout, Account, About, Search, 404 | `npm test`, `curl`, `check-widths.cjs` на `/cart/`, `/my-account/`, `/about/` | OK — HTTP `200` (`/cart/`, `/my-account/`, `/about/`, поиск), HTTP `404`; `33/33` ширин (`320–1920`) без переполнения на всех 3 страницах | Запустить `site-qa-kit` (`qa-check.mjs --codex`) |
