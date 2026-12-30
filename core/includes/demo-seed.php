@@ -64,7 +64,7 @@ function almerna_seed_demo_catalog(): array {
     $items = [
         ['Stefi Push Up BH Schwarz',   'img/frame-313.webp',    89, 69, 'New!',      ['black'],    ['30b', '32b']],
         ['Almerna Lace Balconette',    'img/frame-313-2.webp',  79, 59, '3 for $30', ['black'],    ['30c', '32c']],
-        ['Clara Soft Cup Bra',         'img/frame-313-3.webp',  95, 69, 'New!',      ['black'],    ['32b', '34b']],
+        ['Clara Soft Cup Bra',         'img/frame-313-11.webp', 95, 69, 'New!',      ['black'],    ['32b', '34b']],
         ['Sienna Plunge Underwire',    'img/frame-313-4.webp',  69, 0,  'New!',      ['black'],    ['30b', '34c']],
         ['Amelie Sheer Mesh Set',      'img/frame-313-5.webp',  74, 0,  'New!',      ['black'],    ['32c', '34b']],
         ['Verona Satin Push Up',       'img/frame-313-6.webp',  82, 0,  'New!',      ['nude'],     ['30b', '30c']],
@@ -157,5 +157,17 @@ add_action('init', function () {
             'page_template' => 'page-about.php',
             'post_content'  => '',
         ]);
+    }
+    // Replace blank/unindexed Clara image with real manifest photo frame-313-11.webp
+    if (!get_option('almerna_fixed_blank_img_v2')) {
+        $blank = get_page_by_path('clara-soft-cup-bra', OBJECT, 'product');
+        if ($blank) {
+            $p = wc_get_product($blank->ID);
+            if ($p) {
+                $p->update_meta_data('_almerna_asset_image', 'img/frame-313-11.webp');
+                $p->save();
+            }
+        }
+        update_option('almerna_fixed_blank_img_v2', 1);
     }
 }, 30);

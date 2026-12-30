@@ -6,7 +6,7 @@ $footer_groups = [
     'footer_info'    => 'Information',
     'footer_company' => 'Company',
 ];
-$emblem = almerna_asset_img('img/image-23.webp', get_bloginfo('name'), ['loading' => 'lazy']);
+$emblem = almerna_asset_img('img/image-23.webp', get_bloginfo('name'), ['loading' => 'eager']);
 ?>
 <footer class="site-footer">
     <div class="container">

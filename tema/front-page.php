@@ -28,15 +28,20 @@ if (function_exists('wc_get_products')) {
 }
 ?>
 <main id="main-content" class="site-main">
-    <section class="home-hero">
-        <?php echo $hero_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-        <div class="home-hero__scrim" aria-hidden="true"></div>
-        <div class="container home-hero__content">
-            <h1 class="home-hero__title">New Season Collection</h1>
-            <p class="home-hero__subtitle">Free Luxury Gift Wrap on orders over &euro;40. Thoughtfully crafted lingerie for every shape.</p>
-            <div class="home-hero__actions">
-                <a class="btn btn--primary" href="<?php echo esc_url($bras_url); ?>">Shop Now</a>
-                <a class="btn btn--outline" href="<?php echo esc_url($shop_url); ?>">Explore Catalog</a>
+    <section class="home-hero-wrap">
+        <div class="container--wide">
+            <div class="home-hero">
+                <div class="home-hero__content">
+                    <h1 class="home-hero__title">New Season Collection</h1>
+                    <p class="home-hero__subtitle">Free Luxury Gift Wrap on orders over &euro;40. Thoughtfully crafted lingerie for every shape.</p>
+                    <div class="home-hero__actions">
+                        <a class="btn btn--primary" href="<?php echo esc_url($bras_url); ?>">Shop Now</a>
+                        <a class="btn btn--outline" href="<?php echo esc_url($shop_url); ?>">Explore Catalog</a>
+                    </div>
+                </div>
+                <div class="home-hero__media-wrap">
+                    <?php echo $hero_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </div>
             </div>
         </div>
     </section>
