@@ -488,6 +488,9 @@
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) close();
     });
 
+    // Sync header cart badge on every page load so navigation never shows stale 0
+    loadCart();
+
     window.almernaCartDrawer = {
       open,
       close,
@@ -499,6 +502,83 @@
     };
   };
 
+  const setupAuthViews = () => {
+    const shell = document.querySelector('[data-auth-shell]');
+    if (!shell) return;
+
+    const views = shell.querySelectorAll('[data-auth-view]');
+    const show = (name) => {
+      views.forEach((v) => v.classList.toggle('is-active', v.dataset.authView === name));
+    };
+
+    shell.querySelectorAll('[data-auth-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => show(btn.dataset.authSwitch || 'login'));
+    });
+
+    const recoverForm = shell.querySelector('[data-recover-form]');
+    const recoverStatus = shell.querySelector('[data-recover-status]');
+    const sentMsg = shell.querySelector('[data-recover-sent-msg]');
+    const resendBtn = shell.querySelector('[data-recover-resend]');
+    let lastEmail = '';
+    let timerId = null;
+
+    const startCooldown = () => {
+      if (!resendBtn) return;
+      let sec = 60;
+      resendBtn.disabled = true;
+      clearInterval(timerId);
+      timerId = window.setInterval(() => {
+        sec -= 1;
+        if (sec <= 0) {
+          clearInterval(timerId);
+          resendBtn.disabled = false;
+          resendBtn.textContent = 'Resend email';
+        } else {
+          resendBtn.textContent = `Resend in ${sec}s`;
+        }
+      }, 1000);
+    };
+
+    const submitRecover = async (email) => {
+      const endpoint = recoverForm?.dataset.endpoint;
+      if (!endpoint) return;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (recoverStatus) recoverStatus.textContent = data.message || 'Please enter a valid email.';
+          return;
+        }
+        if (sentMsg && data.message) sentMsg.textContent = data.message;
+        show('recover-sent');
+        startCooldown();
+      } catch {
+        if (recoverStatus) recoverStatus.textContent = 'Network error. Please try again.';
+      }
+    };
+
+    recoverForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = recoverForm.querySelector('input[type="email"]');
+      const email = (input?.value || '').trim();
+      if (!email || !email.includes('@')) {
+        if (recoverStatus) recoverStatus.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      lastEmail = email;
+      if (recoverStatus) recoverStatus.textContent = 'Sending...';
+      submitRecover(email);
+    });
+
+    resendBtn?.addEventListener('click', () => {
+      if (lastEmail) submitRecover(lastEmail);
+    });
+  };
+
   const init = () => {
     setupDrawer();
     setupSearch();
@@ -506,6 +586,7 @@
     setupNewsletter();
     setupCarousels();
     setupCartDrawer();
+    setupAuthViews();
   };
 
   if (document.readyState === 'loading') {

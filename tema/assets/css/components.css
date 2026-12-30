@@ -498,7 +498,9 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-2);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 700;
   font-size: var(--fs-ui);
   color: var(--color-text-muted);
 }

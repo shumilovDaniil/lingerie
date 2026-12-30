@@ -275,23 +275,31 @@ if (is_wp_error($bras_url)) {
         </div>
     </div>
 
-    <!-- Product Details Editorial Band -->
+    <!-- Product Details Editorial Band (Animated Center Slider) -->
     <section class="pdp-details">
         <h2 class="pdp-details__heading">
             <span>Product</span>
             <?php echo $emblem; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             <span>Details</span>
         </h2>
-        <div class="pdp-details__strip">
-            <div class="pdp-details__strip-item">
-                <?php echo almerna_asset_img('img/3x8a5115-4-2.webp', 'Lace edge macro detail', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+        <div class="pdp-slider" data-pdp-slider>
+            <button type="button" class="pdp-slider__btn pdp-slider__btn--prev" data-pdp-prev aria-label="Previous detail photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+            </button>
+            <div class="pdp-slider__track">
+                <button type="button" class="pdp-slider__slide" data-pdp-slide="0" aria-label="Focus photo 1">
+                    <?php echo almerna_asset_img('img/3x8a5115-4-2.webp', 'Lace edge macro detail', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </button>
+                <button type="button" class="pdp-slider__slide is-active" data-pdp-slide="1" aria-label="Focus photo 2">
+                    <?php echo almerna_asset_img('img/3x8a5115-4.webp', 'Delicate embroidery close-up', ['loading' => 'lazy', 'class' => 'pdp-slider__img--crop-right']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </button>
+                <button type="button" class="pdp-slider__slide" data-pdp-slide="2" aria-label="Focus photo 3">
+                    <?php echo almerna_asset_img('img/rectangle-50.webp', 'Soft lace finish', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </button>
             </div>
-            <div class="pdp-details__strip-item">
-                <?php echo almerna_asset_img('img/3x8a5115-4.webp', 'Delicate embroidery close-up', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-            </div>
-            <div class="pdp-details__strip-item">
-                <?php echo almerna_asset_img('img/rectangle-50.webp', 'Soft lace finish', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-            </div>
+            <button type="button" class="pdp-slider__btn pdp-slider__btn--next" data-pdp-next aria-label="Next detail photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
         </div>
         <p class="pdp-details__copy">Every body is uniquely beautiful. Our mission at Almerna is to craft delicate, supportive lingerie engineered to celebrate your natural silhouette with lasting everyday comfort.</p>
     </section>

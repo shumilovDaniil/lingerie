@@ -10,6 +10,7 @@ require_once __DIR__ . '/includes/catalog.php';
 require_once __DIR__ . '/includes/wishlist.php';
 require_once __DIR__ . '/includes/search.php';
 require_once __DIR__ . '/includes/cart-drawer.php';
+require_once __DIR__ . '/includes/profile.php';
 require_once __DIR__ . '/includes/pages-and-variations.php';
 require_once __DIR__ . '/includes/demo-seed.php';
 

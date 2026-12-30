@@ -310,12 +310,54 @@
     }
   };
 
+  const setupPdpSlider = () => {
+    const root = document.querySelector('[data-pdp-slider]');
+    if (!root) return;
+
+    const track = root.querySelector('.pdp-slider__track');
+    const slides = Array.from(root.querySelectorAll('[data-pdp-slide]'));
+    const prev = root.querySelector('[data-pdp-prev]');
+    const next = root.querySelector('[data-pdp-next]');
+    if (!track || !slides.length) return;
+
+    let active = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
+
+    const setActive = (idx) => {
+      active = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-active', i === active);
+        s.setAttribute('aria-current', i === active ? 'true' : 'false');
+      });
+
+      // Reorder visually on desktop so the active slide smoothly centers!
+      const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+      if (isDesktop && slides.length === 3) {
+        const left = (active + 2) % 3;
+        const right = (active + 1) % 3;
+        slides[left].style.order = '1';
+        slides[active].style.order = '2';
+        slides[right].style.order = '3';
+      } else {
+        slides.forEach((s) => { s.style.order = ''; });
+        slides[active].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    };
+
+    slides.forEach((slide, i) => {
+      slide.addEventListener('click', () => setActive(i));
+    });
+    prev?.addEventListener('click', () => setActive(active - 1));
+    next?.addEventListener('click', () => setActive(active + 1));
+    setActive(active);
+  };
+
   const init = () => {
     setupWishlist();
     setupViewToggle();
     setupFilterDropdowns();
     setupLoadMore();
     setupProductGalleryAndPickers();
+    setupPdpSlider();
   };
 
   if (document.readyState === 'loading') {
