@@ -15,7 +15,7 @@
 ### Этап 1. Уточнение ТЗ и закрытие блокеров
 - [x] Опубликован репозиторий на GitHub (`https://github.com/shumilovDaniil/lingerie`, ветка `main`, коммит `c7368c9`, `214` файлов, точное совпадение дерева `1d847a51` с локальным `HEAD`).
 - [x] Пересобрать ресурсы из обновлённого `figma-kit/` (`cd assets-kit && npm run assets:responsive`) и обновить `COMPONENTS.md` под все `58` экранов.
-- [ ] Получить от заказчика/дизайнера оригинальные шрифты (`.woff2`/`.ttf`/`.otf`) и пересобрать `assets-kit` для генерации `fonts.css` (пока используются временные `--font-serif` / `--font-sans`).
+- [x] Получить от заказчика/дизайнера оригинальные шрифты (`apercu pro` `.otf` + `historypro two` `.woff2`), положить в `figma-kit/fonts/`, пересобрать `assets-kit` (`npm run assets:responsive`), подключить `tema/assets/fonts.css` и preload критических начертаний.
 - [x] Подтвердить язык сайта (`en_US`), исправление `Terms & Condintions` → `Terms & Conditions` и динамический год `wp_date('Y')`.
 - [x] Уточнить основной вариант шапки и каталога (`frame-2215-2` + активные чипы `frame-2215`, мобильная сетка `2` колонки по умолчанию с переключателем `1 / 2`).
 - [x] Утвердить модель магазина: **WooCommerce**.
@@ -69,4 +69,4 @@
 | 2026-12-30 | Сборка ассетов (58 страниц) | `cd assets-kit && npm run assets:responsive` | OK: `Images: 39` (+ варианты `768w`/`1200w`), `SVG: 117`, `Fonts: 0`, `Duplicates: 62`, `23.70 MB → 2.18 MB` (`90.8%`) | После получения шрифтов пересобрать для генерации `fonts.css` |
 | 2026-12-30 | Этап 3: дизайн-система и общий каркас | `npm test`, `curl` (assets, newsletter REST, 404) | OK — `smoke.mjs` прошёл; все CSS/JS/WebP подключены; `/newsletter`: 400 (invalid), 201 (new), 200 (dup); `/non-existent-page-check/` → HTTP `404` | Перейти к Этапу 4 (каталог WooCommerce) |
 | 2026-12-30 | Этап 4: каталог WooCommerce и Wishlist | `curl` (`/product-category/bras/`, фильтры, REST `/products`, REST `/wishlist/toggle`, `/wishlist/`) | OK — `9` карточек на стр. 1 + `data-load-more`; REST стр. 2 → `3` карточки (`hasMore: false`); фильтр `?filter_color=nude&filter_size=30b` → чипы + `CLEAR ALL`; Wishlist toggle → `added: true, count: 1` | Собрать `front-page.php`, `single-product.php`, Quick View, Cart Drawer |
-| 2026-12-30 | Этап 6: QA-аудит и фиксы | `site-qa-kit` (`qa-check.mjs --codex`), целевая перепроверка | Найдено и исправлено: `image-23.webp` (`loading="eager"`), пустая карточка #3 (`frame-313-11.webp` → `9/9` уникальных фото), светлый 2-col Hero; `33/33` ширин OK; `broken@catalog-1440: 0`. Остаток: `MISSING_ALT(4)` внутри WooCommerce Blocks на `/cart/` и финальные шрифты | Этап 7: шрифты, тестовый заказ, финальная приёмка |
+| 2026-12-30 | Подключение брендовых шрифтов | `assets-kit` (`npm run assets:responsive`), `document.fonts` в Chromium | OK — `7` WOFF2 (`Fonts: 7`), `24.29 MB → 2.41 MB` (`90.1%`); `FAILED FONT REQUESTS: 0`; `apercu pro` (400/700) и `historypro two` (400) `loaded` | Этап 7: финальная приёмка и релиз |

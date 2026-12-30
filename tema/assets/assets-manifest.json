@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-30T15:02:12.120Z",
+  "generatedAt": "2026-12-30T15:40:42.930Z",
   "responsiveEnabled": true,
   "summary": {
     "images": 39,
     "svg": 117,
-    "fonts": 0,
+    "fonts": 7,
     "duplicates": 62,
-    "originalBytes": 24851646,
-    "optimizedBytes": 2285498,
-    "savedPercent": 90.8
+    "originalBytes": 25468046,
+    "optimizedBytes": 2530818,
+    "savedPercent": 90.1
   },
   "images": [
     {
@@ -1497,7 +1497,71 @@
       "optimizedBytes": 370
     }
   ],
-  "fonts": [],
+  "fonts": [
+    {
+      "source": "../figma-kit/fonts/apercu_bold_italic_pro.otf",
+      "path": "fonts/apercu-bold-italic-pro.woff2",
+      "family": "apercu pro",
+      "weight": 700,
+      "style": "italic",
+      "originalBytes": 103424,
+      "optimizedBytes": 39532
+    },
+    {
+      "source": "../figma-kit/fonts/apercu_bold_pro.otf",
+      "path": "fonts/apercu-bold-pro.woff2",
+      "family": "apercu pro",
+      "weight": 700,
+      "style": "normal",
+      "originalBytes": 91180,
+      "optimizedBytes": 36588
+    },
+    {
+      "source": "../figma-kit/fonts/apercu_medium_italic_pro.otf",
+      "path": "fonts/apercu-medium-italic-pro.woff2",
+      "family": "apercu pro",
+      "weight": 500,
+      "style": "italic",
+      "originalBytes": 104532,
+      "optimizedBytes": 39880
+    },
+    {
+      "source": "../figma-kit/fonts/apercu_medium_pro.otf",
+      "path": "fonts/apercu-medium-pro.woff2",
+      "family": "apercu pro",
+      "weight": 500,
+      "style": "normal",
+      "originalBytes": 100468,
+      "optimizedBytes": 38104
+    },
+    {
+      "source": "../figma-kit/fonts/apercu_regular_italic_pro.otf",
+      "path": "fonts/apercu-regular-italic-pro.woff2",
+      "family": "apercu pro",
+      "weight": 400,
+      "style": "italic",
+      "originalBytes": 107232,
+      "optimizedBytes": 40236
+    },
+    {
+      "source": "../figma-kit/fonts/apercu_regular_pro.otf",
+      "path": "fonts/apercu-regular-pro.woff2",
+      "family": "apercu pro",
+      "weight": 400,
+      "style": "normal",
+      "originalBytes": 95536,
+      "optimizedBytes": 36952
+    },
+    {
+      "source": "../figma-kit/fonts/historypro-two.woff2",
+      "path": "fonts/historypro-two.woff2",
+      "family": "historypro two",
+      "weight": 400,
+      "style": "normal",
+      "originalBytes": 14028,
+      "optimizedBytes": 14028
+    }
+  ],
   "duplicates": [
     {
       "source": "../figma-kit/assets/icons/frame-2053-3.svg",

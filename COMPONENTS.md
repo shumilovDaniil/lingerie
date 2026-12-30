@@ -31,7 +31,7 @@
 
 ### Типографика (`figma-kit/typography.json`, 44 стиля)
 
-> **Статус шрифтов:** во всех записях `family: null`, папка `figma-kit/fonts/` отсутствует. Используем CSS-переменные `--font-serif` (заголовки, названия товаров, цены, editorial-блоки) и `--font-sans` (UI, меню, формы, фильтры, футер) с системными fallback-шрифтами. После получения файлов пересоберём `assets-kit` и подключим `tema/assets/fonts.css`.
+> **Статус шрифтов:** подключены локальные WOFF2 через `assets-kit` (`tema/assets/fonts.css`, `font-display: swap`, preload критических начертаний): **`historypro two`** (`400`, заголовки/editorial) и **`apercu pro`** (`400/500/700`, normal + italic, UI/меню/текст/кнопки).
 
 | Уровень | Токен / размер | Назначение |
 |---|---|---|

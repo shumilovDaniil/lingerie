@@ -24,6 +24,21 @@ add_action('after_setup_theme', function () {
     register_nav_menu('footer_company', 'Footer: Company');
 });
 
+add_action('wp_head', function () {
+    $preloads = [
+        'assets/fonts/historypro-two.woff2',
+        'assets/fonts/apercu-regular-pro.woff2',
+    ];
+    foreach ($preloads as $rel) {
+        if (is_file(get_theme_file_path($rel))) {
+            printf(
+                '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+                esc_url(get_theme_file_uri($rel))
+            );
+        }
+    }
+}, 2);
+
 add_action('wp_enqueue_scripts', function () {
     $deps = [];
     $fonts = 'assets/fonts.css';

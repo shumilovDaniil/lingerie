@@ -1,0 +1,55 @@
+@font-face {
+  font-family: 'apercu pro';
+  src: url('./fonts/apercu-bold-italic-pro.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'apercu pro';
+  src: url('./fonts/apercu-bold-pro.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'apercu pro';
+  src: url('./fonts/apercu-medium-italic-pro.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'apercu pro';
+  src: url('./fonts/apercu-medium-pro.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'apercu pro';
+  src: url('./fonts/apercu-regular-italic-pro.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'apercu pro';
+  src: url('./fonts/apercu-regular-pro.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'historypro two';
+  src: url('./fonts/historypro-two.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

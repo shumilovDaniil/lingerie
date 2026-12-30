@@ -26,9 +26,9 @@
   --color-overlay-ink: rgba(17, 17, 19, 0.7);
   --color-overlay-dark: rgba(0, 0, 0, 0.47);
 
-  /* Typography — temporary system fallbacks until brand fonts are supplied */
-  --font-serif: "Cormorant Garamond", "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif;
+  /* Typography — local WOFF2 brand fonts loaded via assets/fonts.css */
+  --font-serif: "historypro two", Georgia, "Times New Roman", serif;
+  --font-sans: "apercu pro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 
   --fs-display: clamp(2.5rem, 6vw, 4.25rem);
   --fs-h1: clamp(2.25rem, 4vw, 3rem);
