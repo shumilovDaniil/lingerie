@@ -20,44 +20,80 @@ if (post_password_required()) {
 
 $product_id    = $product->get_id();
 $is_wishlisted = function_exists('almerna_is_in_wishlist') && almerna_is_in_wishlist($product_id);
-$promo_badge   = (string) $product->get_meta('_almerna_promo_badge');
 $asset_img     = (string) $product->get_meta('_almerna_asset_image');
 
-$main_img_html = '';
+// Build gallery images list (real WC media library first, curated fallback stack for demo)
+$gallery_items = [];
 if ($product->get_image_id()) {
-    $main_img_html = wp_get_attachment_image($product->get_image_id(), 'woocommerce_single', false, ['loading' => 'eager', 'fetchpriority' => 'high']);
-} elseif ($asset_img !== '') {
-    $main_img_html = almerna_asset_img($asset_img, $product->get_name(), ['loading' => 'eager', 'fetchpriority' => 'high']);
+    $gallery_items[] = wp_get_attachment_image($product->get_image_id(), 'woocommerce_single', false, ['loading' => 'eager', 'fetchpriority' => 'high']);
+    foreach ($product->get_gallery_image_ids() as $gid) {
+        $gallery_items[] = wp_get_attachment_image($gid, 'woocommerce_single', false, ['loading' => 'lazy']);
+    }
 } else {
-    $main_img_html = wc_placeholder_img('woocommerce_single');
+    $stack_paths = array_values(array_unique(array_filter([
+        $asset_img !== '' ? $asset_img : 'img/frame-313.webp',
+        'img/frame-313-2.webp',
+        'img/frame-313-5.webp',
+        'img/frame-313-4.webp',
+    ])));
+    foreach ($stack_paths as $i => $rel) {
+        $gallery_items[] = almerna_asset_img($rel, $product->get_name() . ' — view ' . ($i + 1), [
+            'loading'       => $i === 0 ? 'eager' : 'lazy',
+            'fetchpriority' => $i === 0 ? 'high' : null,
+        ]);
+    }
 }
 
-$gallery_ids = $product->get_gallery_image_ids();
 $color_terms = taxonomy_exists('pa_color') ? get_the_terms($product_id, 'pa_color') : [];
 $size_terms  = taxonomy_exists('pa_size') ? get_the_terms($product_id, 'pa_size') : [];
 
-$related_ids = function_exists('wc_get_related_products') ? wc_get_related_products($product_id, 3) : [];
+$swatch_map = [
+    'black'    => '#000000',
+    'white'    => '#f5f5f3',
+    'nude'     => '#e6cfc1',
+    'burgundy' => '#5c1f24',
+    'brown'    => '#352722',
+];
+
+$complete_ids = function_exists('wc_get_related_products') ? wc_get_related_products($product_id, 2) : [];
+$related_ids  = function_exists('wc_get_related_products') ? wc_get_related_products($product_id, 3) : [];
+
+$emblem = almerna_asset_img('img/image-23.webp', get_bloginfo('name'), [
+    'class'   => 'pdp-details__emblem',
+    'loading' => 'lazy',
+]);
+
+$bras_term = get_term_by('slug', 'bras', 'product_cat');
+$bras_url  = ($bras_term && !is_wp_error($bras_term)) ? get_term_link($bras_term) : almerna_get_shop_url();
+if (is_wp_error($bras_url)) {
+    $bras_url = almerna_get_shop_url();
+}
 ?>
 <article id="product-<?php the_ID(); ?>" <?php wc_product_class('', $product); ?>>
     <div class="product-detail__grid">
-        <div class="product-detail__gallery">
-            <div class="product-detail__main-img">
-                <?php echo $main_img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-            </div>
-            <?php if (!empty($gallery_ids)): ?>
-                <div class="product-detail__thumbs">
-                    <?php foreach ($gallery_ids as $gid): ?>
-                        <?php echo wp_get_attachment_image($gid, 'woocommerce_thumbnail', false, ['loading' => 'lazy']); ?>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
+        <!-- Left Sticky Thumbnail Rail -->
+        <div class="product-detail__thumbs" role="group" aria-label="Product gallery thumbnails">
+            <?php foreach ($gallery_items as $idx => $img_html): ?>
+                <button type="button"
+                        class="product-detail__thumb-btn<?php echo $idx === 0 ? ' is-active' : ''; ?>"
+                        data-gallery-jump="pdp-shot-<?php echo (int) $idx; ?>"
+                        aria-label="View image <?php echo (int) ($idx + 1); ?>">
+                    <?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </button>
+            <?php endforeach; ?>
         </div>
 
-        <div class="product-detail__info">
-            <?php if ($promo_badge !== ''): ?>
-                <span class="product-detail__badge"><?php echo esc_html($promo_badge); ?></span>
-            <?php endif; ?>
+        <!-- Center Vertical Stacked Gallery -->
+        <div class="product-detail__stack">
+            <?php foreach ($gallery_items as $idx => $img_html): ?>
+                <div class="product-detail__shot" id="pdp-shot-<?php echo (int) $idx; ?>" data-gallery-shot="<?php echo (int) $idx; ?>">
+                    <?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
 
+        <!-- Right Sticky Info Panel -->
+        <div class="product-detail__info">
             <h1 class="product-detail__title"><?php echo esc_html($product->get_name()); ?></h1>
 
             <?php if ($price_html = $product->get_price_html()): ?>
@@ -66,74 +102,176 @@ $related_ids = function_exists('wc_get_related_products') ? wc_get_related_produ
                 </div>
             <?php endif; ?>
 
-            <?php if ($product->get_short_description()): ?>
-                <div class="product-detail__short">
-                    <?php echo wp_kses_post(apply_filters('woocommerce_short_description', $product->get_short_description())); ?>
+            <div class="product-picker">
+                <div class="product-picker__head">
+                    <span class="product-picker__label">
+                        Color
+                        <span class="product-picker__value" data-selected-color><?php
+                            echo (!is_wp_error($color_terms) && !empty($color_terms))
+                                ? esc_html($color_terms[0]->name)
+                                : 'Black';
+                        ?></span>
+                    </span>
                 </div>
-            <?php endif; ?>
+                <div class="product-swatches" role="group" aria-label="Choose color">
+                    <?php
+                    $swatches = (!is_wp_error($color_terms) && !empty($color_terms))
+                        ? $color_terms
+                        : [(object) ['slug' => 'black', 'name' => 'Black'], (object) ['slug' => 'white', 'name' => 'Ivory']];
+                    foreach ($swatches as $i => $t):
+                        $hex = $swatch_map[strtolower($t->slug)] ?? '#e5e5e5';
+                        ?>
+                        <button type="button"
+                                class="product-swatch<?php echo $i === 0 ? ' is-active' : ''; ?>"
+                                data-color-option="<?php echo esc_attr($t->name); ?>"
+                                aria-label="Color <?php echo esc_attr($t->name); ?>"
+                                aria-pressed="<?php echo $i === 0 ? 'true' : 'false'; ?>">
+                            <span class="product-swatch__dot" style="background-color: <?php echo esc_attr($hex); ?>;"></span>
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
 
-            <?php if ((!is_wp_error($color_terms) && !empty($color_terms)) || (!is_wp_error($size_terms) && !empty($size_terms))): ?>
-                <div class="product-detail__attrs">
-                    <?php if (!is_wp_error($color_terms) && !empty($color_terms)): ?>
-                        <span><strong>Color:</strong> <?php echo esc_html(implode(', ', wp_list_pluck($color_terms, 'name'))); ?></span>
-                    <?php endif; ?>
-                    <?php if (!is_wp_error($size_terms) && !empty($size_terms)): ?>
-                        <span><strong>Size:</strong> <?php echo esc_html(implode(', ', wp_list_pluck($size_terms, 'name'))); ?></span>
-                    <?php endif; ?>
+            <div class="product-picker">
+                <div class="product-picker__head">
+                    <span class="product-picker__label">Band Size</span>
+                    <a class="product-picker__guide" href="<?php echo esc_url(home_url('/about/')); ?>">Size Guide</a>
                 </div>
-            <?php endif; ?>
+                <div class="product-sizes" role="group" aria-label="Choose size">
+                    <?php
+                    $size_list = (!is_wp_error($size_terms) && !empty($size_terms))
+                        ? wp_list_pluck($size_terms, 'name')
+                        : ['30B', '30C', '32B', '32C', '34B', '34C'];
+                    foreach ($size_list as $i => $label):
+                        ?>
+                        <button type="button"
+                                class="product-size-pill<?php echo $i === 0 ? ' is-active' : ''; ?>"
+                                data-size-option="<?php echo esc_attr($label); ?>"
+                                aria-pressed="<?php echo $i === 0 ? 'true' : 'false'; ?>">
+                            <?php echo esc_html($label); ?>
+                        </button>
+                    <?php endforeach; ?>
+                </div>
+            </div>
 
             <div class="product-detail__actions">
                 <?php woocommerce_template_single_add_to_cart(); ?>
                 <button type="button"
-                        class="btn btn--outline btn--full product-detail__wishlist-btn"
+                        class="product-detail__wishlist-btn"
                         data-wishlist-toggle
                         data-product-id="<?php echo (int) $product_id; ?>"
                         aria-pressed="<?php echo $is_wishlisted ? 'true' : 'false'; ?>"
                         aria-label="<?php echo esc_attr($is_wishlisted ? 'Remove from wishlist' : 'Add to wishlist'); ?>">
                     <?php echo almerna_icon('heart'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                    <span><?php echo $is_wishlisted ? 'Saved in Wishlist' : 'Add to Wishlist'; ?></span>
                 </button>
+            </div>
+
+            <p class="product-detail__delivery">Free shipping &amp; 1&ndash;2 day delivery &middot; Free 30-day returns</p>
+
+            <div class="product-detail__payments" aria-label="Accepted payment methods">
+                <span>PayPal</span>
+                <span>VISA</span>
+                <span>Mastercard</span>
+                <span>Klarna</span>
+                <span>SEPA</span>
             </div>
 
             <div class="product-accordions">
                 <details class="product-accordion" open>
                     <summary class="product-accordion__summary">
                         <span>Description</span>
-                        <?php echo almerna_icon('chevron-down', 'product-accordion__chevron'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        <span class="product-accordion__sign" aria-hidden="true"></span>
                     </summary>
                     <div class="product-accordion__body">
                         <?php
                         $desc = $product->get_description();
-                        echo $desc !== '' ? wp_kses_post($desc) : '<p>Meticulously crafted lingerie designed for everyday comfort and effortless elegance.</p>';
+                        echo $desc !== ''
+                            ? wp_kses_post($desc)
+                            : '<p>Meticulously crafted lingerie with delicate lace and breathable soft microfiber designed for effortless comfort all day.</p>';
                         ?>
+                        <p><strong>Model:</strong> Height 1.72 m, Size S</p>
                     </div>
                 </details>
                 <details class="product-accordion">
                     <summary class="product-accordion__summary">
-                        <span>Materials &amp; Care</span>
-                        <?php echo almerna_icon('chevron-down', 'product-accordion__chevron'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        <span>Materials</span>
+                        <span class="product-accordion__sign" aria-hidden="true"></span>
                     </summary>
                     <div class="product-accordion__body">
-                        <p>Delicate lace and soft microfiber blend. Hand wash cool with mild detergent and lay flat to dry.</p>
+                        <p>European floral lace, silky microfiber lining, nickel-free adjusters. Hand wash cool and lay flat to dry.</p>
                     </div>
                 </details>
                 <details class="product-accordion">
                     <summary class="product-accordion__summary">
                         <span>Delivery &amp; Returns</span>
-                        <?php echo almerna_icon('chevron-down', 'product-accordion__chevron'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        <span class="product-accordion__sign" aria-hidden="true"></span>
                     </summary>
                     <div class="product-accordion__body">
-                        <p>Free shipping &amp; free returns within 30 days. Complimentary gift wrapping on orders over &euro;40.</p>
+                        <p>Free shipping &amp; free returns within 30 days. Complimentary luxury gift wrap on orders over &euro;40.</p>
                     </div>
                 </details>
             </div>
+
+            <?php if (!empty($complete_ids)): ?>
+                <div class="product-complete">
+                    <h2 class="product-complete__title">Complete <strong>the look</strong></h2>
+                    <div class="product-complete__grid">
+                        <?php foreach ($complete_ids as $cid):
+                            $comp = wc_get_product($cid);
+                            if (!$comp) {
+                                continue;
+                            }
+                            $c_img = $comp->get_image_id()
+                                ? wp_get_attachment_image($comp->get_image_id(), 'woocommerce_thumbnail', false, ['loading' => 'lazy'])
+                                : almerna_asset_img((string) $comp->get_meta('_almerna_asset_image') ?: 'img/frame-313.webp', $comp->get_name(), ['loading' => 'lazy']);
+                            ?>
+                            <a class="product-complete__card" href="<?php echo esc_url($comp->get_permalink()); ?>">
+                                <div class="product-complete__thumb">
+                                    <?php echo $c_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                                </div>
+                                <span><?php echo esc_html($comp->get_name()); ?></span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 
+    <!-- Product Details Editorial Band -->
+    <section class="pdp-details">
+        <h2 class="pdp-details__heading">
+            <span>Product</span>
+            <?php echo $emblem; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <span>Details</span>
+        </h2>
+        <div class="pdp-details__strip">
+            <div class="pdp-details__strip-item">
+                <?php echo almerna_asset_img('img/3x8a5115-4-2.webp', 'Lace edge macro detail', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            </div>
+            <div class="pdp-details__strip-item">
+                <?php echo almerna_asset_img('img/3x8a5115-4.webp', 'Delicate embroidery close-up', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            </div>
+            <div class="pdp-details__strip-item">
+                <?php echo almerna_asset_img('img/rectangle-50.webp', 'Soft lace finish', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            </div>
+        </div>
+        <p class="pdp-details__copy">Every body is uniquely beautiful. Our mission at Almerna is to craft delicate, supportive lingerie engineered to celebrate your natural silhouette with lasting everyday comfort.</p>
+    </section>
+
+    <!-- Find Your True Bra Size CTA -->
+    <div class="pdp-fit-box">
+        <svg class="pdp-fit-box__icon" viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+            <path d="M12 10v14M68 10v14M4 34c0 4 4 8 16 8s20-12 20-18c0 6 8 18 20 18s16-4 16-8M4 34c0-10 10-16 20-14s16 8 16 14M76 34c0-10-10-16-20-14s-16 8-16 14"></path>
+        </svg>
+        <p class="pdp-fit-box__text">Find your <strong>true bra size</strong>, and styles that are so you.</p>
+        <a class="btn btn--primary" href="<?php echo esc_url($bras_url); ?>">Fitting Room</a>
+    </div>
+
+    <!-- There's More To See -->
     <?php if (!empty($related_ids)): ?>
-        <section class="product-related">
-            <h2 class="product-related__title">Complete the look</h2>
+        <section class="pdp-related">
+            <h2 class="pdp-related__title">There&rsquo;s more to see</h2>
             <ul class="product-grid" data-product-grid data-view="2">
                 <?php
                 $orig_product = $product;
@@ -151,4 +289,28 @@ $related_ids = function_exists('wc_get_related_products') ? wc_get_related_produ
             </ul>
         </section>
     <?php endif; ?>
+
+    <!-- Don't Miss Out Split Newsletter -->
+    <section class="pdp-newsletter">
+        <div class="pdp-newsletter__media">
+            <?php echo almerna_asset_img('img/rectangle-50.webp', 'Almerna lace bra newsletter', ['loading' => 'lazy']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+        </div>
+        <div class="pdp-newsletter__body">
+            <h2 class="pdp-newsletter__title">Don&rsquo;t<br>miss out</h2>
+            <p class="pdp-newsletter__sub">Sign up for new arrivals, offers, and more!</p>
+            <form class="pdp-newsletter__form"
+                  data-newsletter-form
+                  data-endpoint="<?php echo esc_url(rest_url('almerna/v1/newsletter')); ?>"
+                  data-nonce="<?php echo esc_attr(wp_create_nonce('wp_rest')); ?>"
+                  novalidate>
+                <label class="visually-hidden" for="pdp-newsletter-email">Email address</label>
+                <input id="pdp-newsletter-email" class="input" type="email" name="email" placeholder="E-mail" autocomplete="email" required>
+                <button type="submit" class="btn btn--primary btn--full">Subscribe</button>
+                <p class="newsletter-form__status" data-newsletter-status role="status" aria-live="polite"></p>
+                <p class="newsletter-form__consent">
+                    By signing up you agree with our <a href="<?php echo esc_url(home_url('/terms-and-conditions/')); ?>">Terms &amp; Conditions</a> and <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a>.
+                </p>
+            </form>
+        </div>
+    </section>
 </article>

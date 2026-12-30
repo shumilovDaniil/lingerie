@@ -144,11 +144,61 @@
     });
   };
 
+  const setupProductGalleryAndPickers = () => {
+    const thumbBtns = document.querySelectorAll('[data-gallery-jump]');
+    const shots = document.querySelectorAll('[data-gallery-shot]');
+    if (thumbBtns.length && shots.length) {
+      thumbBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.galleryJump || '');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          thumbBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (!visible) return;
+          const id = visible.target.id;
+          thumbBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.galleryJump === id));
+        }, { rootMargin: '-30% 0px -50% 0px', threshold: 0.1 });
+        shots.forEach((s) => io.observe(s));
+      }
+    }
+
+    const colorValue = document.querySelector('[data-selected-color]');
+    document.querySelectorAll('[data-color-option]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-color-option]').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+        if (colorValue) colorValue.textContent = btn.dataset.colorOption || '';
+      });
+    });
+
+    document.querySelectorAll('[data-size-option]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-size-option]').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+    });
+  };
+
   const init = () => {
     setupWishlist();
     setupViewToggle();
     setupFilterDropdowns();
     setupLoadMore();
+    setupProductGalleryAndPickers();
   };
 
   if (document.readyState === 'loading') {
