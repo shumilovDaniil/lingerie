@@ -83,13 +83,24 @@ if (is_wp_error($bras_url)) {
             <?php endforeach; ?>
         </div>
 
-        <!-- Center Vertical Stacked Gallery -->
-        <div class="product-detail__stack">
-            <?php foreach ($gallery_items as $idx => $img_html): ?>
-                <div class="product-detail__shot" id="pdp-shot-<?php echo (int) $idx; ?>" data-gallery-shot="<?php echo (int) $idx; ?>">
-                    <?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-                </div>
-            <?php endforeach; ?>
+        <!-- Center Vertical Stacked Gallery (Horizontal swipe on mobile) -->
+        <div class="product-detail__gallery-wrap">
+            <div class="product-detail__stack" data-gallery-stack>
+                <?php foreach ($gallery_items as $idx => $img_html): ?>
+                    <div class="product-detail__shot" id="pdp-shot-<?php echo (int) $idx; ?>" data-gallery-shot="<?php echo (int) $idx; ?>">
+                        <?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <div class="product-detail__dots" role="group" aria-label="Gallery slide indicators">
+                <?php foreach ($gallery_items as $idx => $_unused): ?>
+                    <button type="button"
+                            class="product-detail__dot<?php echo $idx === 0 ? ' is-active' : ''; ?>"
+                            data-gallery-dot="<?php echo (int) $idx; ?>"
+                            data-gallery-jump="pdp-shot-<?php echo (int) $idx; ?>"
+                            aria-label="Go to image <?php echo (int) ($idx + 1); ?>"></button>
+                <?php endforeach; ?>
+            </div>
         </div>
 
         <!-- Right Sticky Info Panel -->

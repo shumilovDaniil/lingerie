@@ -146,14 +146,21 @@
 
   const setupProductGalleryAndPickers = () => {
     const thumbBtns = document.querySelectorAll('[data-gallery-jump]');
+    const dotBtns = document.querySelectorAll('[data-gallery-dot]');
     const shots = document.querySelectorAll('[data-gallery-shot]');
     if (thumbBtns.length && shots.length) {
+      const setActive = (id) => {
+        thumbBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.galleryJump === id));
+        dotBtns.forEach((d) => d.classList.toggle('is-active', d.dataset.galleryJump === id));
+      };
+
       thumbBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = document.getElementById(btn.dataset.galleryJump || '');
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          thumbBtns.forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+          }
+          setActive(btn.dataset.galleryJump || '');
         });
       });
 
@@ -161,9 +168,8 @@
         const io = new IntersectionObserver((entries) => {
           const visible = entries.find((e) => e.isIntersecting);
           if (!visible) return;
-          const id = visible.target.id;
-          thumbBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.galleryJump === id));
-        }, { rootMargin: '-30% 0px -50% 0px', threshold: 0.1 });
+          setActive(visible.target.id);
+        }, { rootMargin: '-25% 0px -45% 0px', threshold: 0.4 });
         shots.forEach((s) => io.observe(s));
       }
     }
